@@ -630,9 +630,11 @@
   <url><loc>https://tools.adipmusic.my.id/#/t/enkripsi-baja</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/enkripsi-file</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/hash-generator</loc></url>
+  <url><loc>https://tools.adipmusic.my.id/#/t/hash-wordlist</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/hmac-generator</loc></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/ipintel</loc></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/jejak-digital</loc></url>
+  <url><loc>https://tools.adipmusic.my.id/#/t/jwt-forge</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/kamus-penipuan</loc></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/kekuatan-pin</loc></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/kuis-phising</loc></url>
@@ -642,8 +644,10 @@
   <url><loc>https://tools.adipmusic.my.id/#/t/password-generator</loc></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/password-strength</loc></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/payload-forge</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://tools.adipmusic.my.id/#/t/payload-lab</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/pesan-hancur-sendiri</loc><lastmod>2026-11-18</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/phishing-kit</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://tools.adipmusic.my.id/#/t/polyglot-stego</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/respons-insiden</loc></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/simulasi-otp-scam</loc></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/tebak-url-palsu</loc></url>
@@ -919,6 +923,7 @@
   <url><loc>https://tools.adipmusic.my.id/#/t/dokumen-otentik</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/domain-laporan</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/dork-builder</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://tools.adipmusic.my.id/#/t/email-header</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/email-intel</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/imei-cek</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/jejak-akun</loc><lastmod>2026-11-25</lastmod></url>
