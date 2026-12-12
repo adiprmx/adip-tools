@@ -1,6 +1,6 @@
 # Daftar Tools Adip Tools
 
-> 1278 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
+> 1282 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
 
 ## Ringkasan kategori
 
@@ -23,13 +23,13 @@
 | Teks | 37 |
 | Keamanan | 35 |
 | Sains | 24 |
+| OSINT | 19 |
 | Kreator | 18 |
 | Otomotif | 16 |
-| OSINT | 15 |
 | Rumah | 15 |
 | Masak | 9 |
 | Travel | 9 |
-| **Total** | **1278** |
+| **Total** | **1282** |
 
 ## Data Langsung (140)
 
@@ -1278,6 +1278,28 @@
 23. **Simulator Papan Galton** — Jatuhkan bola melewati barisan pasak dan saksikan kurva lonceng terbentuk sendiri dari keacakan, lengkap dengan statistik live.
 24. **Simulator Tata Surya** — Delapan planet mengorbit Matahari dengan kecepatan yang benar. Ketuk planet untuk melihat datanya.
 
+## OSINT (19)
+
+1. **Postur DNS & Email** — Bedah SPF, DMARC, DKIM, MX, CAA, MTA-STS: bisa dipalsukan atau tidak domain itu.
+2. **Cek Dokumen** — Checklist keaslian KTP, STNK, dan kartu BPJS dengan skor dan daftar tanda bahaya.
+3. **Laporan Domain** — Kumpulkan pendaftaran domain, DNS, dan jejak arsip jadi satu laporan siap simpan.
+4. **Dork Builder** — Rakit query pencarian lanjutan (site:, inurl:, filetype:) buat riset terbuka.
+5. **Email Intel** — Bedah satu alamat email: penyedia, alias, MX domain, dan avatar Gravatar.
+6. **Cek IMEI** — Validasi IMEI 15 angka dengan Luhn, baca TAC, dan tautan cek resmi Kemenperin.
+7. **Jejak Akun** — Lacak satu nama pengguna di 40 situs dengan aturan terverifikasi dan tingkat keyakinan.
+8. **Media Intel** — Baca EXIF foto: kamera, waktu, GPS, hash, sidik visual, dan tautan pencarian balik.
+9. **Saring NIK Form** — Cocokkan NIK dengan tanggal lahir dan jenis kelamin yang diisi pendaftar sendiri.
+10. **Urai NIK** — Baca 16 digit NIK: provinsi, tanggal lahir, jenis kelamin, dan validitas tanggalnya.
+11. **Validasi NIK Massal** — Periksa ratusan NIK sekaligus: struktur, wilayah, tanggal lahir, dan duplikat.
+12. **Nomor HP Intel** — Rapikan nomor HP Indonesia ke format resmi dan tebak operatornya dari prefix.
+13. **OSINT Hub** — Satu target masuk, semua modul jalan berurutan, hasil tersimpan otomatis.
+14. **Pelat & Pajak** — Bedah format pelat nomor, hitung masa berlaku pajak, dan buka kanal Samsat resmi.
+15. **Sertifikat TLS** — Bongkar Certificate Transparency: subdomain, penerbit, dan masa berlaku sertifikat.
+16. **Laporan Username** — Cek satu nama pengguna di banyak platform sekaligus, lalu simpan jadi laporan.
+17. **Variasi Username** — Buat kemungkinan nama pengguna dari nama orang, buat lacak akun yang sama.
+18. **WhatsApp & Nomor** — Rapikan nomor untuk WhatsApp: format resmi, link chat, operator, dan pola nomor.
+19. **Wilayah NIK** — Terjemahkan kode wilayah di NIK jadi nama kabupaten/kota dan kecamatan dari data publik.
+
 ## Kreator (18)
 
 1. **Cek Zona Aman TikTok** — Lihat bagian video yang tertutup tombol dan keterangan TikTok sebelum diunggah.
@@ -1317,24 +1339,6 @@
 14. **Rasio Gigi** — Rasio gir dari jumlah gigi depan-belakang, plus putaran roda, torsi ke roda, dan kecepatan.
 15. **Tekanan Angin Ban** — Tekanan ban yang pas buat kendaraanmu dalam PSI, bar, dan kPa, plus konverter satuan tekanan.
 16. **Validasi Nomor Rangka (VIN)** — Cek nomor rangka 17 karakter: digit cek ISO 3779 benar atau tidak, plus tahun model dan wilayah asalnya.
-
-## OSINT (15)
-
-1. **Postur DNS & Email** — Bedah SPF, DMARC, DKIM, MX, CAA, MTA-STS: bisa dipalsukan atau tidak domain itu.
-2. **Laporan Domain** — Kumpulkan pendaftaran domain, DNS, dan jejak arsip jadi satu laporan siap simpan.
-3. **Dork Builder** — Rakit query pencarian lanjutan (site:, inurl:, filetype:) buat riset terbuka.
-4. **Email Intel** — Bedah satu alamat email: penyedia, alias, MX domain, dan avatar Gravatar.
-5. **Cek IMEI** — Validasi IMEI 15 angka dengan Luhn, baca TAC, dan tautan cek resmi Kemenperin.
-6. **Jejak Akun** — Lacak satu nama pengguna di 40 situs dengan aturan terverifikasi dan tingkat keyakinan.
-7. **Media Intel** — Baca EXIF foto: kamera, waktu, GPS, hash, sidik visual, dan tautan pencarian balik.
-8. **Urai NIK** — Baca 16 digit NIK: provinsi, tanggal lahir, jenis kelamin, dan validitas tanggalnya.
-9. **Nomor HP Intel** — Rapikan nomor HP Indonesia ke format resmi dan tebak operatornya dari prefix.
-10. **OSINT Hub** — Satu target masuk, semua modul jalan berurutan, hasil tersimpan otomatis.
-11. **Sertifikat TLS** — Bongkar Certificate Transparency: subdomain, penerbit, dan masa berlaku sertifikat.
-12. **Laporan Username** — Cek satu nama pengguna di banyak platform sekaligus, lalu simpan jadi laporan.
-13. **Variasi Username** — Buat kemungkinan nama pengguna dari nama orang, buat lacak akun yang sama.
-14. **WhatsApp & Nomor** — Rapikan nomor untuk WhatsApp: format resmi, link chat, operator, dan pola nomor.
-15. **Wilayah NIK** — Terjemahkan kode wilayah di NIK jadi nama kabupaten/kota dan kecamatan dari data publik.
 
 ## Rumah (15)
 
