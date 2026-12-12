@@ -119,6 +119,118 @@ export const SITUS = [
     mode: 'marker', penanda: 'tgme_page_title', relay: true,
     seed: 'telegram', terverifikasi: '2026-12-12',
   },
+  {
+    id: 'mastodon', nama: 'Mastodon (mastodon.social)', ikon: '🐘',
+    url: (u) => 'https://mastodon.social/api/v1/accounts/lookup?acct=' + encodeURIComponent(u),
+    profil: (u) => 'https://mastodon.social/@' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: false,
+    seed: 'Gargron', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'exercism', nama: 'Exercism', ikon: '🎓',
+    url: (u) => 'https://exercism.org/api/v2/users/' + encodeURIComponent(u),
+    profil: (u) => 'https://exercism.org/profiles/' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: false,
+    seed: 'kytrinyx', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'lichess', nama: 'Lichess', ikon: '♜',
+    url: (u) => 'https://lichess.org/api/user/' + encodeURIComponent(u),
+    profil: (u) => 'https://lichess.org/@/' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: false,
+    seed: 'DrNykterstein', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'keybase', nama: 'Keybase', ikon: '🔑',
+    url: (u) => 'https://keybase.io/_/api/1.0/user/lookup.json?username=' + encodeURIComponent(u),
+    profil: (u) => 'https://keybase.io/' + encodeURIComponent(u),
+    mode: 'json', uji: (d) => Boolean(d && d.status && d.status.code === 0), relay: false,
+    seed: 'chris', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'speedrun', nama: 'Speedrun.com', ikon: '⏱️',
+    url: (u) => 'https://www.speedrun.com/api/v1/users?name=' + encodeURIComponent(u),
+    profil: (u) => 'https://www.speedrun.com/user/' + encodeURIComponent(u),
+    mode: 'json', uji: (d) => Boolean(d && Array.isArray(d.data) && d.data.length > 0), relay: false,
+    seed: 'fitzroy', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'sourcehut', nama: 'SourceHut', ikon: '🧰',
+    url: (u) => 'https://git.sr.ht/~' + encodeURIComponent(u),
+    profil: (u) => 'https://git.sr.ht/~' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'sircmpwn', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'figma', nama: 'Figma', ikon: '🎛️',
+    url: (u) => 'https://www.figma.com/@' + encodeURIComponent(u),
+    profil: (u) => 'https://www.figma.com/@' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'figma', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'codepen', nama: 'CodePen', ikon: '🖊️',
+    url: (u) => 'https://codepen.io/' + encodeURIComponent(u),
+    profil: (u) => 'https://codepen.io/' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'chriscoyier', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'myanimelist', nama: 'MyAnimeList', ikon: '🌸',
+    url: (u) => 'https://myanimelist.net/profile/' + encodeURIComponent(u),
+    profil: (u) => 'https://myanimelist.net/profile/' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'Kirito', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'openstreetmap', nama: 'OpenStreetMap', ikon: '🗺️',
+    url: (u) => 'https://www.openstreetmap.org/user/' + encodeURIComponent(u),
+    profil: (u) => 'https://www.openstreetmap.org/user/' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'harry', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'indiehackers', nama: 'Indie Hackers', ikon: '🚀',
+    url: (u) => 'https://www.indiehackers.com/' + encodeURIComponent(u),
+    profil: (u) => 'https://www.indiehackers.com/' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'csallen', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'substack', nama: 'Substack', ikon: '📰',
+    url: (u) => 'https://' + encodeURIComponent(u) + '.substack.com',
+    profil: (u) => 'https://' + encodeURIComponent(u) + '.substack.com',
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'platformer', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'vk', nama: 'VK', ikon: '🅥',
+    url: (u) => 'https://vk.com/' + encodeURIComponent(u),
+    profil: (u) => 'https://vk.com/' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'durov', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'goodreads', nama: 'Goodreads', ikon: '📚',
+    url: (u) => 'https://www.goodreads.com/' + encodeURIComponent(u),
+    profil: (u) => 'https://www.goodreads.com/' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'stephenking', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'linktree', nama: 'Linktree', ikon: '🔗',
+    url: (u) => 'https://linktr.ee/' + encodeURIComponent(u),
+    profil: (u) => 'https://linktr.ee/' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'linktree', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'aboutme', nama: 'About.me', ikon: '👤',
+    url: (u) => 'https://about.me/' + encodeURIComponent(u),
+    profil: (u) => 'https://about.me/' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'aboutme', terverifikasi: '2026-12-12',
+  },
   /* --- manual: halaman profil membalas 200 untuk nama apa pun (login
      wall / SPA), jadi status TIDAK bisa dipakai. Daftar ini jujur:
      pengguna dikirim ke halaman profil, bukan diberi klaim palsu. --- */
@@ -130,6 +242,7 @@ export const SITUS = [
   { id: 'trello', nama: 'Trello', ikon: '🗂️', profil: (u) => 'https://trello.com/' + encodeURIComponent(u), mode: 'manual', relay: false },
   { id: 'lastfm', nama: 'Last.fm', ikon: '🎧', profil: (u) => 'https://www.last.fm/user/' + encodeURIComponent(u), mode: 'manual', relay: false },
   { id: 'genius', nama: 'Genius', ikon: '🎤', profil: (u) => 'https://genius.com/' + encodeURIComponent(u), mode: 'manual', relay: false },
+  { id: 'bandcamp', nama: 'Bandcamp', ikon: '🎸', profil: (u) => 'https://bandcamp.com/' + encodeURIComponent(u), mode: 'manual', relay: false },
   { id: 'archiveorg', nama: 'Archive.org', ikon: '🏛️', profil: (u) => 'https://archive.org/details/@' + encodeURIComponent(u), mode: 'manual', relay: false },
 ];
 
@@ -145,7 +258,16 @@ export const HOST_TANPA_RELAY = new Set([
   'codeberg.org',
   'huggingface.co',
   'soundcloud.com',
+  'mastodon.social',
+  'exercism.org',
+  'lichess.org',
+  'keybase.io',
+  'www.speedrun.com',
 ]);
+
+/* Host berakhiran bebas (satu pengguna = satu subdomain). Dicocokkan lewat
+   akhiran, bukan daftar penuh — mis. platformer.substack.com. */
+export const SUFFIX_IZIN = ['.substack.com'];
 
 /* Host seluruh entri — dipakai relay untuk membatasi tujuannya. */
 export const HOST_DIIZINKAN = [...new Set(SITUS.filter((s) => s.url).map((s) => {

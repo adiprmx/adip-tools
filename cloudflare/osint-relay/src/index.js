@@ -33,6 +33,17 @@ const HOST_IZIN = new Set([
   'soundcloud.com',
   'medium.com',
   't.me',
+  'git.sr.ht',
+  'www.figma.com',
+  'codepen.io',
+  'myanimelist.net',
+  'www.openstreetmap.org',
+  'www.indiehackers.com',
+  'vk.com',
+  'bandcamp.com',
+  'www.goodreads.com',
+  'linktr.ee',
+  'about.me',
   'www.youtube.com',
   'soundcloud.com',
   'replit.com',
@@ -49,6 +60,9 @@ const UA_POOL = [
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0',
 ];
 let uaIndex = 0;
+
+/* Host berakhiran bebas (subdomain per pengguna). */
+const SUFFIX_IZIN = ['.substack.com'];
 
 const BATAS_BYTE = 200 * 1024;
 const BATAS_MS = 8000;
@@ -73,7 +87,8 @@ function boleh(url) {
     const u = new URL(url);
     if (u.protocol !== 'https:') return false;
     if (u.username || u.password) return false;
-    return HOST_IZIN.has(u.hostname);
+    if (HOST_IZIN.has(u.hostname)) return true;
+    return SUFFIX_IZIN.some((akh) => u.hostname.endsWith(akh));
   } catch (e) {
     return false;
   }

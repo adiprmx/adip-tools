@@ -14,7 +14,7 @@
    - Tidak ada token, tidak ada API key, tidak ada proxy.
    ============================================================ */
 
-import { HOST_DIIZINKAN, HOST_TANPA_RELAY } from './osint-situs.js';
+import { HOST_DIIZINKAN, HOST_TANPA_RELAY, SUFFIX_IZIN } from './osint-situs.js';
 
 export const TIMEOUT_MS = 9000;
 
@@ -82,7 +82,8 @@ export function hostDiizinkan(url) {
     if (u.username || u.password) return false;
     // Dua sumber: daftar umum (tool lain) + host yang sudah diukur
     // membuka CORS di dataset OSINT.
-    return HOST_IZIN.has(u.hostname) || HOST_TANPA_RELAY.has(u.hostname);
+    if (HOST_IZIN.has(u.hostname) || HOST_TANPA_RELAY.has(u.hostname)) return true;
+    return SUFFIX_IZIN.some((akh) => u.hostname.endsWith(akh));
   } catch (e) {
     return false;
   }
@@ -98,7 +99,8 @@ export async function ambil(url, { json = true, sinyalInduk = null } = {}) {
   if (!langsung) {
     if (!_relay) return { ok: false, status: 0, pesan: 'Situs ini menolak CORS dan relay belum diisi.' };
     const host = (() => { try { return new URL(url).hostname; } catch (e) { return null; } })();
-    if (!host || !HOST_DIIZINKAN.includes(host)) {
+    const cocokSuffix = host ? SUFFIX_IZIN.some((akh) => host.endsWith(akh)) : false;
+    if (!host || (!HOST_DIIZINKAN.includes(host) && !cocokSuffix)) {
       return { ok: false, status: 0, pesan: 'Host tidak ada di dataset tool ini — relay menolak tujuan di luar daftar.' };
     }
     tujuan = _relay + '?url=' + encodeURIComponent(url);

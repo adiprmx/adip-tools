@@ -7,7 +7,7 @@ export const meta = {
   name: 'Jejak Akun',
   cat: 'osint',
   icon: '🕵️',
-  desc: 'Lacak satu nama pengguna di 23 situs dengan aturan terverifikasi dan tingkat keyakinan.',
+  desc: 'Lacak satu nama pengguna di 40 situs dengan aturan terverifikasi dan tingkat keyakinan.',
   keywords: 'jejak,akun,username,sherlock,osint,lacak,profil,keyakinan,bukti',
   since: '6.23.0',
   online: true,

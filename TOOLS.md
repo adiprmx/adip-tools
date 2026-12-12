@@ -1353,7 +1353,7 @@
 1. **Laporan Domain** — Kumpulkan pendaftaran domain, DNS, dan jejak arsip jadi satu laporan siap simpan.
 2. **Dork Builder** — Rakit query pencarian lanjutan (site:, inurl:, filetype:) buat riset terbuka.
 3. **Email Intel** — Bedah satu alamat email: penyedia, alias, MX domain, dan avatar Gravatar.
-4. **Jejak Akun** — Lacak satu nama pengguna di 23 situs dengan aturan terverifikasi dan tingkat keyakinan.
+4. **Jejak Akun** — Lacak satu nama pengguna di 40 situs dengan aturan terverifikasi dan tingkat keyakinan.
 5. **Urai NIK** — Baca 16 digit NIK: provinsi, tanggal lahir, jenis kelamin, dan validitas tanggalnya.
 6. **Nomor HP Intel** — Rapikan nomor HP Indonesia ke format resmi dan tebak operatornya dari prefix.
 7. **OSINT Hub** — Satu target masuk, semua modul jalan berurutan, hasil tersimpan otomatis.
