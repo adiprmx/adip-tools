@@ -14,8 +14,10 @@
    ============================================================ */
 
 import { SITUS, VERIFIKASI_TERAKHIR } from '../js/osint-situs.js';
+import { UA_POOL } from '../js/osint-net.js';
 
-const UA = 'Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36';
+let uaIndex = 0;
+const uaBerikutnya = () => UA_POOL[uaIndex++ % UA_POOL.length];
 const ACAK = 'zzq9x7k2v8m3';
 const BATAS_MS = 12000;
 const CONC = 4;
@@ -24,11 +26,11 @@ async function ambil(url) {
   const c = new AbortController();
   const t = setTimeout(() => c.abort(), BATAS_MS);
   try {
-    const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': UA, Accept: '*/*' }, redirect: 'follow' });
+    const r = await fetch(url, { signal: c.signal, headers: { 'User-Agent': uaBerikutnya(), Accept: '*/*', 'Accept-Language': 'id,en;q=0.8' }, redirect: 'follow' });
     const teks = await r.text();
     let data = null;
     try { data = JSON.parse(teks); } catch (e) { data = null; }
-    return { status: r.status, ok: r.ok, data };
+    return { status: r.status, ok: r.ok, data, teks };
   } catch (e) {
     return { status: 0, ok: false, data: null, galat: (e && e.name) || 'error' };
   } finally {
@@ -43,6 +45,12 @@ function nilainya(situs, r) {
     if ((situs.kodeAda || [200]).includes(r.status)) return 'ada';
     if (r.status === 404) return 'tidak ada';
     return 'ragu';
+  }
+  if (situs.mode === 'marker') {
+    if (r.status === 403 || r.status === 429) return 'terhalang';
+    const teks = String(r.teks || '');
+    if (!teks) return 'ragu';
+    return teks.includes(situs.penanda) ? 'ada' : 'tidak ada';
   }
   if (situs.mode === 'json') {
     if (r.status === 400 || r.status === 404) return 'tidak ada';

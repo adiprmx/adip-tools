@@ -98,19 +98,37 @@ export const SITUS = [
     mode: 'status', kodeAda: [200], relay: true,
     seed: 'amjad', terverifikasi: '2026-12-12',
   },
+  {
+    id: 'soundcloud', nama: 'SoundCloud', ikon: '🎵',
+    url: (u) => 'https://soundcloud.com/oembed?format=json&url=' + encodeURIComponent('https://soundcloud.com/' + u),
+    profil: (u) => 'https://soundcloud.com/' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: false,
+    seed: 'adele', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'medium', nama: 'Medium', ikon: '✍️',
+    url: (u) => 'https://medium.com/feed/@' + encodeURIComponent(u),
+    profil: (u) => 'https://medium.com/@' + encodeURIComponent(u),
+    mode: 'status', kodeAda: [200], relay: true,
+    seed: 'medium', terverifikasi: '2026-12-12',
+  },
+  {
+    id: 'telegram', nama: 'Telegram', ikon: '✈️',
+    url: (u) => 'https://t.me/' + encodeURIComponent(u),
+    profil: (u) => 'https://t.me/' + encodeURIComponent(u),
+    mode: 'marker', penanda: 'tgme_page_title', relay: true,
+    seed: 'telegram', terverifikasi: '2026-12-12',
+  },
   /* --- manual: halaman profil membalas 200 untuk nama apa pun (login
      wall / SPA), jadi status TIDAK bisa dipakai. Daftar ini jujur:
      pengguna dikirim ke halaman profil, bukan diberi klaim palsu. --- */
   { id: 'instagram', nama: 'Instagram', ikon: '📸', profil: (u) => 'https://www.instagram.com/' + encodeURIComponent(u) + '/', mode: 'manual', relay: false },
   { id: 'tiktok', nama: 'TikTok', ikon: '🎬', profil: (u) => 'https://www.tiktok.com/@' + encodeURIComponent(u), mode: 'manual', relay: false },
   { id: 'twitter', nama: 'X / Twitter', ikon: '✖️', profil: (u) => 'https://x.com/' + encodeURIComponent(u), mode: 'manual', relay: false },
-  { id: 'telegram', nama: 'Telegram', ikon: '✈️', profil: (u) => 'https://t.me/' + encodeURIComponent(u), mode: 'manual', relay: false },
   { id: 'pinterest', nama: 'Pinterest', ikon: '📌', profil: (u) => 'https://www.pinterest.com/' + encodeURIComponent(u) + '/', mode: 'manual', relay: false },
-  { id: 'medium', nama: 'Medium', ikon: '✍️', profil: (u) => 'https://medium.com/@' + encodeURIComponent(u), mode: 'manual', relay: false },
   { id: 'twitch', nama: 'Twitch', ikon: '🎮', profil: (u) => 'https://www.twitch.tv/' + encodeURIComponent(u), mode: 'manual', relay: false },
   { id: 'trello', nama: 'Trello', ikon: '🗂️', profil: (u) => 'https://trello.com/' + encodeURIComponent(u), mode: 'manual', relay: false },
   { id: 'lastfm', nama: 'Last.fm', ikon: '🎧', profil: (u) => 'https://www.last.fm/user/' + encodeURIComponent(u), mode: 'manual', relay: false },
-  { id: 'soundcloud', nama: 'SoundCloud', ikon: '🎵', profil: (u) => 'https://soundcloud.com/' + encodeURIComponent(u), mode: 'manual', relay: false },
   { id: 'genius', nama: 'Genius', ikon: '🎤', profil: (u) => 'https://genius.com/' + encodeURIComponent(u), mode: 'manual', relay: false },
   { id: 'archiveorg', nama: 'Archive.org', ikon: '🏛️', profil: (u) => 'https://archive.org/details/@' + encodeURIComponent(u), mode: 'manual', relay: false },
 ];
@@ -126,6 +144,7 @@ export const HOST_TANPA_RELAY = new Set([
   'public.api.bsky.app',
   'codeberg.org',
   'huggingface.co',
+  'soundcloud.com',
 ]);
 
 /* Host seluruh entri — dipakai relay untuk membatasi tujuannya. */

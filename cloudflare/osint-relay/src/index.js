@@ -30,11 +30,25 @@ const HOST_IZIN = new Set([
   'codeberg.org',
   'hub.docker.com',
   'huggingface.co',
+  'soundcloud.com',
+  'medium.com',
+  't.me',
   'www.youtube.com',
   'soundcloud.com',
   'replit.com',
   'genius.com',
 ]);
+
+/* UA asli, bergilir per permintaan. Situs menolak UA yang selalu sama. */
+const UA_POOL = [
+  'Mozilla/5.0 (Linux; Android 16; SM-S928B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0',
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0',
+];
+let uaIndex = 0;
 
 const BATAS_BYTE = 200 * 1024;
 const BATAS_MS = 8000;
@@ -85,7 +99,7 @@ export default {
           method: 'GET',
           redirect: 'manual',
           headers: {
-            'User-Agent': 'Mozilla/5.0 (compatible; AdipToolsOSINT/1.0)',
+            'User-Agent': UA_POOL[uaIndex++ % UA_POOL.length],
             Accept: '*/*',
             'Accept-Language': 'id,en;q=0.8',
           },

@@ -42,6 +42,16 @@ async function periksaSitus(situs, username) {
     if (r.status === 404) return { id: situs.id, nama: situs.nama, ikon: situs.ikon, status: 'tidak ada', keterangan: 'HTTP 404' };
     return { id: situs.id, nama: situs.nama, ikon: situs.ikon, status: 'ragu', keterangan: 'HTTP ' + r.status };
   }
+  if (situs.mode === 'marker') {
+    // Halaman ada/tidak dibedakan dari penanda yang hanya muncul di profil
+    // nyata. Penanda hilang saat situs ganti template — validator yang
+    // menangkapnya, bukan tebakan.
+    if (r.status === 403 || r.status === 429) return { id: situs.id, nama: situs.nama, ikon: situs.ikon, status: 'ragu', keterangan: 'HTTP ' + r.status };
+    const teks = String(r.teks || '');
+    if (!teks) return { id: situs.id, nama: situs.nama, ikon: situs.ikon, status: 'ragu', keterangan: 'jawaban kosong' };
+    const ada = teks.includes(situs.penanda);
+    return { id: situs.id, nama: situs.nama, ikon: situs.ikon, status: ada ? 'ada' : 'tidak ada', keterangan: ada ? 'penanda profil ditemukan' : 'penanda profil tidak ada' };
+  }
   if (situs.mode === 'json') {
     // 400/404 pada API JSON berarti "tidak ada" (handle tidak terdaftar),
     // bukan kegagalan jaringan. 403/429 tetap ragu.

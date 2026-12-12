@@ -18,6 +18,33 @@ import { HOST_DIIZINKAN, HOST_TANPA_RELAY } from './osint-situs.js';
 
 export const TIMEOUT_MS = 9000;
 
+/* Kumpulan User-Agent ASLI — disalin dari string yang benar-benar dikirim
+   browser populer, bukan "Mozilla/5.0 (compatible; Bot)". Dipakai bergilir
+   per permintaan: beberapa situs menolak satu UA tertentu walau UA lain
+   dari browser yang sama diterima. Bukan untuk menyamar jadi orang lain,
+   hanya supaya permintaan kita tampak seperti browser biasa. */
+export const UA_POOL = [
+  'Mozilla/5.0 (Linux; Android 16; SM-S928B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36',
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15',
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+  'Mozilla/5.0 (iPad; CPU OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:132.0) Gecko/20100101 Firefox/132.0',
+  'Mozilla/5.0 (X11; Linux x86_64; rv:131.0) Gecko/20100101 Firefox/131.0',
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0',
+  'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+];
+
+let _uaIndex = 0;
+/* Bergilir, bukan acak: urutannya bisa direproduksi saat menelusuri bug. */
+export function uaBerikutnya() {
+  const ua = UA_POOL[_uaIndex % UA_POOL.length];
+  _uaIndex++;
+  return ua;
+}
+
+
 /* Daftar putih host yang dikenal publik dan mengizinkan CORS.
    Menambah host = sadar risikonya, bukan asal tempel. */
 export const HOST_IZIN = new Set([
@@ -82,7 +109,14 @@ export async function ambil(url, { json = true, sinyalInduk = null } = {}) {
   const batalkan = () => ctrl.abort();
   if (sinyalInduk) sinyalInduk.addEventListener('abort', batalkan, { once: true });
   try {
-    const r = await fetch(tujuan, { signal: ctrl.signal, headers: { Accept: json ? 'application/json' : 'text/plain' } });
+    const r = await fetch(tujuan, {
+      signal: ctrl.signal,
+      headers: {
+        Accept: json ? 'application/json' : 'text/plain',
+        'Accept-Language': 'id,en;q=0.8',
+        'User-Agent': uaBerikutnya(),
+      },
+    });
     const teks = await r.text();
     let data = null;
     if (json) {
