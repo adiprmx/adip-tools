@@ -1,10 +1,11 @@
 # ADIP Tools
 
-> Kumpulan 1290 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
+> Kumpulan 1294 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
 
 ## Keamanan
 
 - [Analisis URL](https://tools.adipmusic.my.id/#/t/analisis-url): Bedah URL & deteksi pola mencurigakan.
+- [Approval Scanner](https://tools.adipmusic.my.id/#/t/approval-scanner): Cek approve ERC-20 yang masih aktif: siapa spender-nya dan apakah tak terbatas.
 - [Audit Keamanan HP](https://tools.adipmusic.my.id/#/t/audit-hp): Checklist 12 poin keamanan HP dengan skor 0–100 + saran perbaikan.
 - [Bandingkan Aplikasi Chat Aman](https://tools.adipmusic.my.id/#/t/bandingkan-aplikasi-chat-aman): Bandingkan keamanan Signal, WhatsApp, Telegram, dan lainnya: enkripsi, nomor HP, dan privasi.
 - [Bcrypt Hasher](https://tools.adipmusic.my.id/#/t/bcrypt): Hash password ala bcrypt + verifikasi.
@@ -39,6 +40,7 @@
 - [Polyglot & Stego](https://tools.adipmusic.my.id/#/t/polyglot-stego): Gabung gambar dengan arsip jadi polyglot, dan sisipkan teks di bit piksel PNG.
 - [Respons Insiden](https://tools.adipmusic.my.id/#/t/respons-insiden): Panduan langkah demi langkah saat akun sosmed, email, atau e-wallet diretas.
 - [Simulator Scam OTP](https://tools.adipmusic.my.id/#/t/simulasi-otp-scam): Simulasi chat: 'CS bank' minta kode OTP. Uji pilihanmu, aman tanpa risiko.
+- [SSRF & Smuggling](https://tools.adipmusic.my.id/#/t/ssrf-forge): Rakit payload SSRF (encoding IP, protokol) dan request smuggling mentah.
 - [Tebak URL Palsu](https://tools.adipmusic.my.id/#/t/tebak-url-palsu): Kuis 10 soal acak dari 24 URL: tebak URL asli atau palsu dari tampilannya.
 - [OTP Authenticator](https://tools.adipmusic.my.id/#/t/totp-generator): Kode OTP 30-detik dari secret (kayak Google Authenticator).
 - [UUID Generator](https://tools.adipmusic.my.id/#/t/uuid-generator): Buat UUID v1, v3, v4, v5, v7 & ULID, massal sampai 1.000, plus baca UUID/ULID.
@@ -1277,9 +1279,11 @@
 - [Urai NIK](https://tools.adipmusic.my.id/#/t/nik-urai): Baca 16 digit NIK: provinsi, tanggal lahir, jenis kelamin, dan validitas tanggalnya.
 - [Validasi NIK Massal](https://tools.adipmusic.my.id/#/t/nik-validasi-massal): Periksa ratusan NIK sekaligus: struktur, wilayah, tanggal lahir, dan duplikat.
 - [Nomor HP Intel](https://tools.adipmusic.my.id/#/t/nomor-hp-intel): Rapikan nomor HP Indonesia ke format resmi dan tebak operatornya dari prefix.
+- [OSINT Autopilot](https://tools.adipmusic.my.id/#/t/osint-autopilot): Satu target, semua modul jalan sendiri: DNS, RDAP, CT, arsip, postur email.
 - [OSINT Hub](https://tools.adipmusic.my.id/#/t/osint-hub): Satu target masuk, semua modul jalan berurutan, hasil tersimpan otomatis.
 - [Pelat & Pajak](https://tools.adipmusic.my.id/#/t/plat-samsat): Bedah format pelat nomor, hitung masa berlaku pajak, dan buka kanal Samsat resmi.
 - [Sertifikat TLS](https://tools.adipmusic.my.id/#/t/sertifikat-tls): Bongkar Certificate Transparency: subdomain, penerbit, dan masa berlaku sertifikat.
+- [Fingerprint Stack](https://tools.adipmusic.my.id/#/t/tech-fingerprint): Tebak server, CDN, framework, dan WAF dari DNS, sertifikat, dan isi halaman.
 - [Laporan Username](https://tools.adipmusic.my.id/#/t/username-laporan): Cek satu nama pengguna di banyak platform sekaligus, lalu simpan jadi laporan.
 - [Variasi Username](https://tools.adipmusic.my.id/#/t/username-variasi): Buat kemungkinan nama pengguna dari nama orang, buat lacak akun yang sama.
 - [WhatsApp & Nomor](https://tools.adipmusic.my.id/#/t/wa-intel): Rapikan nomor untuk WhatsApp: format resmi, link chat, operator, dan pola nomor.

@@ -16,7 +16,7 @@
 
 import { HOST_DIIZINKAN, HOST_TANPA_RELAY, SUFFIX_IZIN } from './osint-situs.js';
 
-export const TIMEOUT_MS = 9000;
+export const TIMEOUT_MS = 12000;
 
 /* Kumpulan User-Agent ASLI — disalin dari string yang benar-benar dikirim
    browser populer, bukan "Mozilla/5.0 (compatible; Bot)". Dipakai bergilir
