@@ -278,6 +278,7 @@ export const CAT_META = {
   sains: { desc: 'Hitung dan simulasi sains: listrik, gerak, sampai tata surya.', unggulan: ['kalkulator-hukum-ohm', 'simulator-tata-surya', 'simulator-gravitasi', 'kalkulator-energi-gempa'] },
   otomotif: { desc: 'Hitung kendaraanmu: bensin, cas mobil listrik, sampai harga jual mobil bekas.', unggulan: ['kalkulator-konsumsi-bbm', 'kalkulator-biaya-cas-mobil-listrik', 'kalkulator-depresiasi-mobil', 'beli-vs-sewa-mobil'] },
   rumah: { desc: 'Hitung kebutuhan rumah: atap, keramik, tangga, sampai tangki air.', unggulan: ['kalkulator-keramik-ubin', 'kalkulator-atap', 'kalkulator-volume-tangki-air', 'kalkulator-pagar'] },
+  osint: { desc: 'Rekam jejak dari data terbuka: username, email, domain, NIK, sampai nomor HP — semua dari HP kamu sendiri, tanpa server.', unggulan: ['osint-hub', 'username-laporan', 'domain-laporan', 'dork-builder'] },
 };
 
 export function catMeta(catId) {

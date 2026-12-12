@@ -1,6 +1,6 @@
 # Daftar Tools Adip Tools
 
-> 1263 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
+> 1271 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
 
 ## Ringkasan kategori
 
@@ -28,7 +28,8 @@
 | Rumah | 15 |
 | Masak | 9 |
 | Travel | 9 |
-| **Total** | **1263** |
+| OSINT | 8 |
+| **Total** | **1271** |
 
 ## Data Langsung (140)
 
@@ -1358,6 +1359,17 @@
 7. **Perencana Road Trip** — Rencanakan road trip: jarak, lama nyetir, bensin, biaya, dan saran istirahatnya.
 8. **Peta Negara yang Dikunjungi** — Tandai negara yang pernah kamu kunjungi, lihat progresmu per region dan berapa persen dunia yang sudah dijelajahi.
 9. **Visualisasi Timeline Google Maps** — Lihat ringkasan perjalananmu dari file ekspor Timeline Google Maps (Takeout): jarak, hari aktif, dan grafik per bulan.
+
+## OSINT (8)
+
+1. **Laporan Domain** — Kumpulkan pendaftaran domain, DNS, dan jejak arsip jadi satu laporan siap simpan.
+2. **Dork Builder** — Rakit query pencarian lanjutan (site:, inurl:, filetype:) buat riset terbuka.
+3. **Email Intel** — Bedah satu alamat email: penyedia, alias, MX domain, dan avatar Gravatar.
+4. **Urai NIK** — Baca 16 digit NIK: provinsi, tanggal lahir, jenis kelamin, dan validitas tanggalnya.
+5. **Nomor HP Intel** — Rapikan nomor HP Indonesia ke format resmi dan tebak operatornya dari prefix.
+6. **OSINT Hub** — Satu target masuk, semua modul jalan berurutan, hasil tersimpan otomatis.
+7. **Laporan Username** — Cek satu nama pengguna di banyak platform sekaligus, lalu simpan jadi laporan.
+8. **Variasi Username** — Buat kemungkinan nama pengguna dari nama orang, buat lacak akun yang sama.
 
 ## Cara menambah tool
 

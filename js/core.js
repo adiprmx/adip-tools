@@ -15,6 +15,7 @@
  */
 export const cats = [
   ['keamanan', 'Keamanan'],
+  ['osint', 'OSINT'],
   ['converter', 'Converter'],
   ['developer', 'Developer'],
   ['desain', 'Desain'],

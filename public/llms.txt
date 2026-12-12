@@ -1,6 +1,6 @@
 # ADIP Tools
 
-> Kumpulan 1263 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
+> Kumpulan 1271 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
 
 ## Keamanan
 
@@ -1254,6 +1254,17 @@
 - [Pengganti Bahan Masakan](https://tools.adipmusic.my.id/#/t/pengganti-bahan-masakan): Cari pengganti bahan masakan yang habis di dapur, lengkap dengan takarannya.
 - [Timer Seduh Kopi/Teh](https://tools.adipmusic.my.id/#/t/timer-seduh-kopi-teh): Timer seduh per tahap: V60, french press, tubruk, sampai teh.
 - [Waktu Masak Daging](https://tools.adipmusic.my.id/#/t/waktu-masak-daging): Perkiraan waktu panggang atau rebus dari jenis dan berat daging.
+
+## Osint
+
+- [Laporan Domain](https://tools.adipmusic.my.id/#/t/domain-laporan): Kumpulkan pendaftaran domain, DNS, dan jejak arsip jadi satu laporan siap simpan.
+- [Dork Builder](https://tools.adipmusic.my.id/#/t/dork-builder): Rakit query pencarian lanjutan (site:, inurl:, filetype:) buat riset terbuka.
+- [Email Intel](https://tools.adipmusic.my.id/#/t/email-intel): Bedah satu alamat email: penyedia, alias, MX domain, dan avatar Gravatar.
+- [Urai NIK](https://tools.adipmusic.my.id/#/t/nik-urai): Baca 16 digit NIK: provinsi, tanggal lahir, jenis kelamin, dan validitas tanggalnya.
+- [Nomor HP Intel](https://tools.adipmusic.my.id/#/t/nomor-hp-intel): Rapikan nomor HP Indonesia ke format resmi dan tebak operatornya dari prefix.
+- [OSINT Hub](https://tools.adipmusic.my.id/#/t/osint-hub): Satu target masuk, semua modul jalan berurutan, hasil tersimpan otomatis.
+- [Laporan Username](https://tools.adipmusic.my.id/#/t/username-laporan): Cek satu nama pengguna di banyak platform sekaligus, lalu simpan jadi laporan.
+- [Variasi Username](https://tools.adipmusic.my.id/#/t/username-variasi): Buat kemungkinan nama pengguna dari nama orang, buat lacak akun yang sama.
 
 ## Otomotif
 

@@ -28,7 +28,7 @@ import { manifestDetailsVersion } from './manifest-boot.js';
 const SEARCH_DENY = ['muse-test'];
 
 const CATS = [
-  ['semua','Semua'],['keamanan','Keamanan'],['converter','Converter'],['developer','Dev & Web'],
+  ['semua','Semua'],['keamanan','Keamanan'],['osint','OSINT'],['converter','Converter'],['developer','Dev & Web'],
   ['desain','Desain'],['indonesia','Indonesia'],['musik','Musik'],['gambar','Gambar'],
   ['teks','Teks'],['bisnis','Bisnis'],['sehari','Sehari-hari'],['fun','Fun'],
   ['produktivitas','Produktivitas'],['pelajar','Pelajar'],['liveapi','Data Langsung'],
@@ -37,7 +37,7 @@ const CATS = [
   ['sains','Sains'],['otomotif','Otomotif'],['rumah','Rumah'],
 ];
 const CAT_ICON = {
-  keamanan: '🔐', converter: '🔁', developer: '🧑‍💻', desain: '🎨', indonesia: '🇮🇩',
+  keamanan: '🔐', osint: '🕵️', converter: '🔁', developer: '🧑‍💻', desain: '🎨', indonesia: '🇮🇩',
   musik: '🎧', gambar: '🖼️', teks: '🔤', bisnis: '💼', sehari: '🏠',
   fun: '🎲', produktivitas: '⚡', pelajar: '📚', liveapi: '🌐', semua: '🧰',
   fakesos: '🎭',

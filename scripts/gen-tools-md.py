@@ -18,7 +18,8 @@ CAT_LABEL = {
     'bisnis': 'Bisnis', 'converter': 'Converter', 'desain': 'Desain',
     'developer': 'Developer', 'fakesos': 'Sosmed Palsu', 'fun': 'Fun & Hiburan',
     'gambar': 'Gambar', 'indonesia': 'Indonesia', 'keamanan': 'Keamanan',
-    'liveapi': 'Data Langsung', 'musik': 'Musik', 'pelajar': 'Pelajar',
+    'liveapi': 'Data Langsung',
+    'osint': 'OSINT', 'musik': 'Musik', 'pelajar': 'Pelajar',
     'produktivitas': 'Produktivitas', 'sehari': 'Sehari-hari', 'teks': 'Teks',
 }
 
