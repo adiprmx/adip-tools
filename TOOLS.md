@@ -1,6 +1,6 @@
 # Daftar Tools Adip Tools
 
-> 1282 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
+> 1285 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
 
 ## Ringkasan kategori
 
@@ -20,16 +20,16 @@
 | Musik | 51 |
 | Sosmed Palsu | 46 |
 | Kesehatan | 44 |
+| Keamanan | 37 |
 | Teks | 37 |
-| Keamanan | 35 |
 | Sains | 24 |
-| OSINT | 19 |
+| OSINT | 20 |
 | Kreator | 18 |
 | Otomotif | 16 |
 | Rumah | 15 |
 | Masak | 9 |
 | Travel | 9 |
-| **Total** | **1282** |
+| **Total** | **1285** |
 
 ## Data Langsung (140)
 
@@ -1173,6 +1173,46 @@
 43. **Tes Ketajaman Penglihatan** — Skrining kasar ketajaman mata dengan huruf E berputar ala Snellen, dari jarak 2 meter. Bukan pengganti pemeriksaan mata.
 44. **Timer Meditasi** — Timer meditasi dengan bunyi lembut di awal dan akhir, lonceng interval tiap 5 menit, dan catatan sesi di perangkatmu.
 
+## Keamanan (37)
+
+1. **Analisis URL** — Bedah URL & deteksi pola mencurigakan.
+2. **Audit Keamanan HP** — Checklist 12 poin keamanan HP dengan skor 0–100 + saran perbaikan.
+3. **Bandingkan Aplikasi Chat Aman** — Bandingkan keamanan Signal, WhatsApp, Telegram, dan lainnya: enkripsi, nomor HP, dan privasi.
+4. **Bcrypt Hasher** — Hash password ala bcrypt + verifikasi.
+5. **Brankas Sandi** — Simpan password terenkripsi AES di HP ini.
+6. **Catatan Terkunci** — Catatan terenkripsi AES dengan password.
+7. **Cek HP Bekas** — Checklist lengkap sebelum membeli HP second.
+8. **Cek Nawala** — Apakah situs ini diblokir di jaringanmu?
+9. **Cek Privasi sebelum Tempel ke AI** — Pindai teks sebelum ditempel ke chatbot, tandai data pribadi yang tidak sengaja ikut.
+10. **Checklist Backup** — Checklist backup 3-2-1 + pengingat jadwal.
+11. **Checklist Privasi 30 Hari** — Satu langkah kecil per hari selama 30 hari untuk mengamankan akun, HP, dan datamu.
+12. **Detektor Huruf Palsu** — Cek teks/URL: adakah huruf yang tampak Latin padahal dari aksara lain (trik penipuan link).
+13. **Enkripsi Baja** — Enkripsi teks pakai Argon2id + AES-256-GCM, plus pembuka sandi lama dan analis sandi.
+14. **Enkripsi File** — Kunci file apa pun dengan kata sandi (AES-GCM) dan buka lagi kapan pun. Kata sandi tidak pernah keluar dari perangkatmu.
+15. **Hash Generator** — Hash teks & file: MD5, SHA, SHA-3, RIPEMD-160, CRC-32 + periksa checksum.
+16. **HMAC Generator** — Buat HMAC-SHA256/SHA-512 dari teks + secret key.
+17. **IP & ASN Intelligence** — Lookup IP: ASN, organisasi jaringan, negara, dan status bogon.
+18. **Jejak Digital** — Lihat apa yang bisa disimpulkan penjahat dari info pribadimu yang tersebar publik.
+19. **Kamus Modus Penipuan** — Kenali 8 modus penipuan populer di Indonesia: ciri-ciri & cara menghindarnya.
+20. **Kekuatan PIN** — Cek seberapa kuat PIN kamu, 100% offline.
+21. **Kuis Phising** — Uji kemampuanmu membedakan email asli vs phising.
+22. **Kuis Rekayasa Sosial** — Uji kewaspadaanmu: kenali 8 trik rekayasa sosial di telepon, SMS, chat & QR.
+23. **Buat Pasangan Kunci RSA** — Buat pasangan kunci publik & privat RSA langsung di perangkat, tanpa dikirim ke mana-mana.
+24. **Passphrase Indonesia** — Passphrase kata Indonesia yang kuat.
+25. **Password Generator** — Buat password kuat yang susah ditebak.
+26. **Cek Kekuatan Password** — Ukur seberapa kuat password kamu.
+27. **Payload Forge** — Rakit reverse shell multi-bahasa + encoder berlapis, untuk lab milik sendiri.
+28. **Pesan Hancur Sendiri** — Kirim pesan rahasia lewat tautan terenkripsi. Tanpa server, tanpa akun.
+29. **Phishing Kit** — Rakit halaman login tiruan + endpoint penangkap + aturan cloaking, keluar ZIP.
+30. **Respons Insiden** — Panduan langkah demi langkah saat akun sosmed, email, atau e-wallet diretas.
+31. **Simulator Scam OTP** — Simulasi chat: 'CS bank' minta kode OTP. Uji pilihanmu, aman tanpa risiko.
+32. **Tebak URL Palsu** — Kuis 10 soal acak dari 24 URL: tebak URL asli atau palsu dari tampilannya.
+33. **OTP Authenticator** — Kode OTP 30-detik dari secret (kayak Google Authenticator).
+34. **UUID Generator** — Buat UUID v1, v3, v4, v5, v7 & ULID, massal sampai 1.000, plus baca UUID/ULID.
+35. **Virus Scan** — Pindai URL, file, hash, domain & IP dengan heuristik lokal.
+36. **Web Encryption** — Kunci HTML jadi file berpassword (AES-256).
+37. **Website Security Scanner** — Pindai keamanan website: header, DNS, email, TLS, secrets & exposure. 25 modul browser + 2 ditandai jujur.
+
 ## Teks (37)
 
 1. **ASCII Art** — Ubah tulisanmu jadi seni huruf ASCII berukuran besar.
@@ -1213,44 +1253,6 @@
 36. **Penghitung Kata** — Kata, karakter, estimasi baca, skor baca & batas tiap platform.
 37. **Zalgo Text** — Ubah teks jadi tulisan rusak ala zalgo, dengan intensitas yang bisa diatur.
 
-## Keamanan (35)
-
-1. **Analisis URL** — Bedah URL & deteksi pola mencurigakan.
-2. **Audit Keamanan HP** — Checklist 12 poin keamanan HP dengan skor 0–100 + saran perbaikan.
-3. **Bandingkan Aplikasi Chat Aman** — Bandingkan keamanan Signal, WhatsApp, Telegram, dan lainnya: enkripsi, nomor HP, dan privasi.
-4. **Bcrypt Hasher** — Hash password ala bcrypt + verifikasi.
-5. **Brankas Sandi** — Simpan password terenkripsi AES di HP ini.
-6. **Catatan Terkunci** — Catatan terenkripsi AES dengan password.
-7. **Cek HP Bekas** — Checklist lengkap sebelum membeli HP second.
-8. **Cek Nawala** — Apakah situs ini diblokir di jaringanmu?
-9. **Cek Privasi sebelum Tempel ke AI** — Pindai teks sebelum ditempel ke chatbot, tandai data pribadi yang tidak sengaja ikut.
-10. **Checklist Backup** — Checklist backup 3-2-1 + pengingat jadwal.
-11. **Checklist Privasi 30 Hari** — Satu langkah kecil per hari selama 30 hari untuk mengamankan akun, HP, dan datamu.
-12. **Detektor Huruf Palsu** — Cek teks/URL: adakah huruf yang tampak Latin padahal dari aksara lain (trik penipuan link).
-13. **Enkripsi Baja** — Enkripsi teks pakai Argon2id + AES-256-GCM, plus pembuka sandi lama dan analis sandi.
-14. **Enkripsi File** — Kunci file apa pun dengan kata sandi (AES-GCM) dan buka lagi kapan pun. Kata sandi tidak pernah keluar dari perangkatmu.
-15. **Hash Generator** — Hash teks & file: MD5, SHA, SHA-3, RIPEMD-160, CRC-32 + periksa checksum.
-16. **HMAC Generator** — Buat HMAC-SHA256/SHA-512 dari teks + secret key.
-17. **IP & ASN Intelligence** — Lookup IP: ASN, organisasi jaringan, negara, dan status bogon.
-18. **Jejak Digital** — Lihat apa yang bisa disimpulkan penjahat dari info pribadimu yang tersebar publik.
-19. **Kamus Modus Penipuan** — Kenali 8 modus penipuan populer di Indonesia: ciri-ciri & cara menghindarnya.
-20. **Kekuatan PIN** — Cek seberapa kuat PIN kamu, 100% offline.
-21. **Kuis Phising** — Uji kemampuanmu membedakan email asli vs phising.
-22. **Kuis Rekayasa Sosial** — Uji kewaspadaanmu: kenali 8 trik rekayasa sosial di telepon, SMS, chat & QR.
-23. **Buat Pasangan Kunci RSA** — Buat pasangan kunci publik & privat RSA langsung di perangkat, tanpa dikirim ke mana-mana.
-24. **Passphrase Indonesia** — Passphrase kata Indonesia yang kuat.
-25. **Password Generator** — Buat password kuat yang susah ditebak.
-26. **Cek Kekuatan Password** — Ukur seberapa kuat password kamu.
-27. **Pesan Hancur Sendiri** — Kirim pesan rahasia lewat tautan terenkripsi. Tanpa server, tanpa akun.
-28. **Respons Insiden** — Panduan langkah demi langkah saat akun sosmed, email, atau e-wallet diretas.
-29. **Simulator Scam OTP** — Simulasi chat: 'CS bank' minta kode OTP. Uji pilihanmu, aman tanpa risiko.
-30. **Tebak URL Palsu** — Kuis 10 soal acak dari 24 URL: tebak URL asli atau palsu dari tampilannya.
-31. **OTP Authenticator** — Kode OTP 30-detik dari secret (kayak Google Authenticator).
-32. **UUID Generator** — Buat UUID v1, v3, v4, v5, v7 & ULID, massal sampai 1.000, plus baca UUID/ULID.
-33. **Virus Scan** — Pindai URL, file, hash, domain & IP dengan heuristik lokal.
-34. **Web Encryption** — Kunci HTML jadi file berpassword (AES-256).
-35. **Website Security Scanner** — Pindai keamanan website: header, DNS, email, TLS, secrets & exposure. 25 modul browser + 2 ditandai jujur.
-
 ## Sains (24)
 
 1. **Fase Bulan** — Fase bulan hari ini, dihitung lokal tanpa internet.
@@ -1278,27 +1280,28 @@
 23. **Simulator Papan Galton** — Jatuhkan bola melewati barisan pasak dan saksikan kurva lonceng terbentuk sendiri dari keacakan, lengkap dengan statistik live.
 24. **Simulator Tata Surya** — Delapan planet mengorbit Matahari dengan kecepatan yang benar. Ketuk planet untuk melihat datanya.
 
-## OSINT (19)
+## OSINT (20)
 
-1. **Postur DNS & Email** — Bedah SPF, DMARC, DKIM, MX, CAA, MTA-STS: bisa dipalsukan atau tidak domain itu.
-2. **Cek Dokumen** — Checklist keaslian KTP, STNK, dan kartu BPJS dengan skor dan daftar tanda bahaya.
-3. **Laporan Domain** — Kumpulkan pendaftaran domain, DNS, dan jejak arsip jadi satu laporan siap simpan.
-4. **Dork Builder** — Rakit query pencarian lanjutan (site:, inurl:, filetype:) buat riset terbuka.
-5. **Email Intel** — Bedah satu alamat email: penyedia, alias, MX domain, dan avatar Gravatar.
-6. **Cek IMEI** — Validasi IMEI 15 angka dengan Luhn, baca TAC, dan tautan cek resmi Kemenperin.
-7. **Jejak Akun** — Lacak satu nama pengguna di 40 situs dengan aturan terverifikasi dan tingkat keyakinan.
-8. **Media Intel** — Baca EXIF foto: kamera, waktu, GPS, hash, sidik visual, dan tautan pencarian balik.
-9. **Saring NIK Form** — Cocokkan NIK dengan tanggal lahir dan jenis kelamin yang diisi pendaftar sendiri.
-10. **Urai NIK** — Baca 16 digit NIK: provinsi, tanggal lahir, jenis kelamin, dan validitas tanggalnya.
-11. **Validasi NIK Massal** — Periksa ratusan NIK sekaligus: struktur, wilayah, tanggal lahir, dan duplikat.
-12. **Nomor HP Intel** — Rapikan nomor HP Indonesia ke format resmi dan tebak operatornya dari prefix.
-13. **OSINT Hub** — Satu target masuk, semua modul jalan berurutan, hasil tersimpan otomatis.
-14. **Pelat & Pajak** — Bedah format pelat nomor, hitung masa berlaku pajak, dan buka kanal Samsat resmi.
-15. **Sertifikat TLS** — Bongkar Certificate Transparency: subdomain, penerbit, dan masa berlaku sertifikat.
-16. **Laporan Username** — Cek satu nama pengguna di banyak platform sekaligus, lalu simpan jadi laporan.
-17. **Variasi Username** — Buat kemungkinan nama pengguna dari nama orang, buat lacak akun yang sama.
-18. **WhatsApp & Nomor** — Rapikan nomor untuk WhatsApp: format resmi, link chat, operator, dan pola nomor.
-19. **Wilayah NIK** — Terjemahkan kode wilayah di NIK jadi nama kabupaten/kota dan kecamatan dari data publik.
+1. **Bruteforce Subdomain** — Tebak subdomain lewat DNS-over-HTTPS dengan deteksi wildcard, tanpa relay.
+2. **Postur DNS & Email** — Bedah SPF, DMARC, DKIM, MX, CAA, MTA-STS: bisa dipalsukan atau tidak domain itu.
+3. **Cek Dokumen** — Checklist keaslian KTP, STNK, dan kartu BPJS dengan skor dan daftar tanda bahaya.
+4. **Laporan Domain** — Kumpulkan pendaftaran domain, DNS, dan jejak arsip jadi satu laporan siap simpan.
+5. **Dork Builder** — Rakit query pencarian lanjutan (site:, inurl:, filetype:) buat riset terbuka.
+6. **Email Intel** — Bedah satu alamat email: penyedia, alias, MX domain, dan avatar Gravatar.
+7. **Cek IMEI** — Validasi IMEI 15 angka dengan Luhn, baca TAC, dan tautan cek resmi Kemenperin.
+8. **Jejak Akun** — Lacak satu nama pengguna di 40 situs dengan aturan terverifikasi dan tingkat keyakinan.
+9. **Media Intel** — Baca EXIF foto: kamera, waktu, GPS, hash, sidik visual, dan tautan pencarian balik.
+10. **Saring NIK Form** — Cocokkan NIK dengan tanggal lahir dan jenis kelamin yang diisi pendaftar sendiri.
+11. **Urai NIK** — Baca 16 digit NIK: provinsi, tanggal lahir, jenis kelamin, dan validitas tanggalnya.
+12. **Validasi NIK Massal** — Periksa ratusan NIK sekaligus: struktur, wilayah, tanggal lahir, dan duplikat.
+13. **Nomor HP Intel** — Rapikan nomor HP Indonesia ke format resmi dan tebak operatornya dari prefix.
+14. **OSINT Hub** — Satu target masuk, semua modul jalan berurutan, hasil tersimpan otomatis.
+15. **Pelat & Pajak** — Bedah format pelat nomor, hitung masa berlaku pajak, dan buka kanal Samsat resmi.
+16. **Sertifikat TLS** — Bongkar Certificate Transparency: subdomain, penerbit, dan masa berlaku sertifikat.
+17. **Laporan Username** — Cek satu nama pengguna di banyak platform sekaligus, lalu simpan jadi laporan.
+18. **Variasi Username** — Buat kemungkinan nama pengguna dari nama orang, buat lacak akun yang sama.
+19. **WhatsApp & Nomor** — Rapikan nomor untuk WhatsApp: format resmi, link chat, operator, dan pola nomor.
+20. **Wilayah NIK** — Terjemahkan kode wilayah di NIK jadi nama kabupaten/kota dan kecamatan dari data publik.
 
 ## Kreator (18)
 

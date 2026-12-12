@@ -1,6 +1,6 @@
 # ADIP Tools
 
-> Kumpulan 1282 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
+> Kumpulan 1285 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
 
 ## Keamanan
 
@@ -30,7 +30,9 @@
 - [Passphrase Indonesia](https://tools.adipmusic.my.id/#/t/passphrase): Passphrase kata Indonesia yang kuat.
 - [Password Generator](https://tools.adipmusic.my.id/#/t/password-generator): Buat password kuat yang susah ditebak.
 - [Cek Kekuatan Password](https://tools.adipmusic.my.id/#/t/password-strength): Ukur seberapa kuat password kamu.
+- [Payload Forge](https://tools.adipmusic.my.id/#/t/payload-forge): Rakit reverse shell multi-bahasa + encoder berlapis, untuk lab milik sendiri.
 - [Pesan Hancur Sendiri](https://tools.adipmusic.my.id/#/t/pesan-hancur-sendiri): Kirim pesan rahasia lewat tautan terenkripsi. Tanpa server, tanpa akun.
+- [Phishing Kit](https://tools.adipmusic.my.id/#/t/phishing-kit): Rakit halaman login tiruan + endpoint penangkap + aturan cloaking, keluar ZIP.
 - [Respons Insiden](https://tools.adipmusic.my.id/#/t/respons-insiden): Panduan langkah demi langkah saat akun sosmed, email, atau e-wallet diretas.
 - [Simulator Scam OTP](https://tools.adipmusic.my.id/#/t/simulasi-otp-scam): Simulasi chat: 'CS bank' minta kode OTP. Uji pilihanmu, aman tanpa risiko.
 - [Tebak URL Palsu](https://tools.adipmusic.my.id/#/t/tebak-url-palsu): Kuis 10 soal acak dari 24 URL: tebak URL asli atau palsu dari tampilannya.
@@ -1257,6 +1259,7 @@
 
 ## Osint
 
+- [Bruteforce Subdomain](https://tools.adipmusic.my.id/#/t/dns-bruteforce): Tebak subdomain lewat DNS-over-HTTPS dengan deteksi wildcard, tanpa relay.
 - [Postur DNS & Email](https://tools.adipmusic.my.id/#/t/dns-postur): Bedah SPF, DMARC, DKIM, MX, CAA, MTA-STS: bisa dipalsukan atau tidak domain itu.
 - [Cek Dokumen](https://tools.adipmusic.my.id/#/t/dokumen-otentik): Checklist keaslian KTP, STNK, dan kartu BPJS dengan skor dan daftar tanda bahaya.
 - [Laporan Domain](https://tools.adipmusic.my.id/#/t/domain-laporan): Kumpulkan pendaftaran domain, DNS, dan jejak arsip jadi satu laporan siap simpan.
