@@ -11,7 +11,8 @@
     "check": "node scripts/check-tools.js && node scripts/check-vercel-schema.js && python3 scripts/verify-platform-data.py --allowlist scripts/cek-username-checkurl-allowlist.json",
     "dev": "vite",
     "preview": "vite preview",
-    "sync-manifest": "node scripts/sync-manifest.js"
+    "sync-manifest": "node scripts/sync-manifest.js",
+    "check:osint": "node scripts/cek-situs-osint.mjs"
   },
   "version": "6.23.0"
 }
