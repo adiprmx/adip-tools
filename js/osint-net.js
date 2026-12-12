@@ -61,6 +61,8 @@ export const HOST_IZIN = new Set([
   'archive.org',
   'web.archive.org',
   'ipwho.is',
+  'crt.sh',
+  'www.emsifa.com',
 ]);
 
 /* Relay milik sendiri (Cloudflare Worker). Tanpa relay, tool hanya bisa
@@ -139,6 +141,12 @@ export async function ambil(url, { json = true, sinyalInduk = null } = {}) {
     clearTimeout(timer);
     if (sinyalInduk) sinyalInduk.removeEventListener('abort', batalkan);
   }
+}
+
+/* Ambil teks mentah (HTML/CSV/JSON-string) dari host yang diizinkan. */
+export async function ambilTeks(url, sinyalInduk) {
+  const r = await ambil(url, { json: false, sinyalInduk });
+  return { ok: r.ok, status: r.status, teks: r.teks || '', pesan: r.pesan, lewatRelay: r.lewatRelay };
 }
 
 /* Jalankan pekerjaan async dengan batas bersamaan. onProgress(done, total). */
