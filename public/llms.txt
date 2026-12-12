@@ -1,6 +1,6 @@
 # ADIP Tools
 
-> Kumpulan 1262 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
+> Kumpulan 1263 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
 
 ## Keamanan
 
@@ -16,6 +16,7 @@
 - [Checklist Backup](https://tools.adipmusic.my.id/#/t/checklist-backup): Checklist backup 3-2-1 + pengingat jadwal.
 - [Checklist Privasi 30 Hari](https://tools.adipmusic.my.id/#/t/checklist-privasi-30-hari): Satu langkah kecil per hari selama 30 hari untuk mengamankan akun, HP, dan datamu.
 - [Detektor Huruf Palsu](https://tools.adipmusic.my.id/#/t/detektor-homoglyph): Cek teks/URL: adakah huruf yang tampak Latin padahal dari aksara lain (trik penipuan link).
+- [Enkripsi Baja](https://tools.adipmusic.my.id/#/t/enkripsi-baja): Enkripsi teks pakai Argon2id + AES-256-GCM, plus pembuka sandi lama dan analis sandi.
 - [Enkripsi File](https://tools.adipmusic.my.id/#/t/enkripsi-file): Kunci file apa pun dengan kata sandi (AES-GCM) dan buka lagi kapan pun. Kata sandi tidak pernah keluar dari perangkatmu.
 - [Hash Generator](https://tools.adipmusic.my.id/#/t/hash-generator): Hash teks & file: MD5, SHA, SHA-3, RIPEMD-160, CRC-32 + periksa checksum.
 - [HMAC Generator](https://tools.adipmusic.my.id/#/t/hmac-generator): Buat HMAC-SHA256/SHA-512 dari teks + secret key.

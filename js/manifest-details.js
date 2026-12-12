@@ -632,6 +632,7 @@ export const manifestDetails = {
   "checklist-backup": ["Checklist backup 3-2-1 + pengingat jadwal.","backup,checklist,3-2-1,data,aman,pengingat"],
   "checklist-privasi-30-hari": ["Satu langkah kecil per hari selama 30 hari untuk mengamankan akun, HP, dan datamu.","privasi,checklist,30 hari,keamanan akun,kata sandi,verifikasi dua langkah"],
   "detektor-homoglyph": ["Cek teks/URL: adakah huruf yang tampak Latin padahal dari aksara lain (trik penipuan link).","homoglyph,huruf palsu,unicode,cyrillic,phishing,url palsu,confusable,spoof"],
+  "enkripsi-baja": ["Enkripsi teks pakai Argon2id + AES-256-GCM, plus pembuka sandi lama dan analis sandi.","enkripsi,dekripsi,decrypt,encrypt,argon2id,aes,gcm,sandi,password,kripto,rahasia"],
   "enkripsi-file": ["Kunci file apa pun dengan kata sandi (AES-GCM) dan buka lagi kapan pun. Kata sandi tidak pernah keluar dari perangkatmu.","enkripsi,file,aes,kunci,dekripsi,sandi,aman,password"],
   "hash-generator": ["Hash teks & file: MD5, SHA, SHA-3, RIPEMD-160, CRC-32 + periksa checksum.","hash,md5,sha,sha3,ripemd,crc32,file,checksum,verifikasi"],
   "hmac-generator": ["Buat HMAC-SHA256/SHA-512 dari teks + secret key.","hmac,sha,secret,api"],

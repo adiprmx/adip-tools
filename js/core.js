@@ -415,6 +415,7 @@ export function wireImgErr(container) {
    dicatat sebagai utang di upgrade/S-U7-core-api.md. Bila versi
    pustaka di-bump, hash WAJIB dihitung ulang (p5-sri-hash.py). */
 const SRI_HASH = {
+  'https://cdn.jsdelivr.net/npm/hash-wasm@4.11.0/dist/argon2.umd.min.js': 'sha384-6mJke07CAj4K6ugAGS0QPHLljuO28/vFpEliPzBQS50ap5NYTFLfJCsgTZs8CvUB',
   'https://cdn.jsdelivr.net/npm/7z-wasm@1.2.0/7zz.umd.js': 'sha384-gi7D8QKpBIrWP4tOkPvadxq2SK/IPHBqWNLFg+48XPfW7mKVb0pxrz4rT/UCLHEh',
   'https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/selfie_segmentation.js': 'sha384-J/3LshwuX+2viPOY3En4QiZvdvlffDhZYH5MsMuLGdwcoGcYSA7EV1jXFsys0gIb',
   'https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js': 'sha384-qGFE4FIJLgCFuYs3nzg39XpCtvT5AZUhaBdjB3e1+vpKQa03AkyWOyBSFb9OcQ/g',

@@ -635,6 +635,7 @@ export const manifest = [
   {"id":"checklist-backup","name":"Checklist Backup","cat":"keamanan","icon":"💾","file":"tools/keamanan/checklist-backup.js"},
   {"id":"checklist-privasi-30-hari","name":"Checklist Privasi 30 Hari","cat":"keamanan","icon":"✅","file":"tools/keamanan/checklist-privasi-30-hari.js","since":"6.18.0"},
   {"id":"detektor-homoglyph","name":"Detektor Huruf Palsu","cat":"keamanan","icon":"🔍","file":"tools/keamanan/detektor-homoglyph.js","since":"6.13.0"},
+  {"id":"enkripsi-baja","name":"Enkripsi Baja","cat":"keamanan","icon":"🔐","file":"tools/keamanan/enkripsi-baja.js","since":"6.23.0"},
   {"id":"enkripsi-file","name":"Enkripsi File","cat":"keamanan","icon":"🔒","file":"tools/keamanan/enkripsi-file.js","since":"6.17.0"},
   {"id":"hash-generator","name":"Hash Generator","cat":"keamanan","icon":"#️⃣","file":"tools/keamanan/hash-generator.js","online":true},
   {"id":"hmac-generator","name":"HMAC Generator","cat":"keamanan","icon":"🔏","file":"tools/keamanan/hmac-generator.js"},

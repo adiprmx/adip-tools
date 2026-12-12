@@ -1,6 +1,6 @@
 # Daftar Tools Adip Tools
 
-> 1262 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
+> 1263 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
 
 ## Ringkasan kategori
 
@@ -21,14 +21,14 @@
 | Sosmed Palsu | 46 |
 | Kesehatan | 44 |
 | Teks | 37 |
-| Keamanan | 34 |
+| Keamanan | 35 |
 | Sains | 24 |
 | Kreator | 18 |
 | Otomotif | 16 |
 | Rumah | 15 |
 | Masak | 9 |
 | Travel | 9 |
-| **Total** | **1262** |
+| **Total** | **1263** |
 
 ## Data Langsung (140)
 
@@ -1212,7 +1212,7 @@
 36. **Penghitung Kata** — Kata, karakter, estimasi baca, skor baca & batas tiap platform.
 37. **Zalgo Text** — Ubah teks jadi tulisan rusak ala zalgo, dengan intensitas yang bisa diatur.
 
-## Keamanan (34)
+## Keamanan (35)
 
 1. **Analisis URL** — Bedah URL & deteksi pola mencurigakan.
 2. **Audit Keamanan HP** — Checklist 12 poin keamanan HP dengan skor 0–100 + saran perbaikan.
@@ -1226,28 +1226,29 @@
 10. **Checklist Backup** — Checklist backup 3-2-1 + pengingat jadwal.
 11. **Checklist Privasi 30 Hari** — Satu langkah kecil per hari selama 30 hari untuk mengamankan akun, HP, dan datamu.
 12. **Detektor Huruf Palsu** — Cek teks/URL: adakah huruf yang tampak Latin padahal dari aksara lain (trik penipuan link).
-13. **Enkripsi File** — Kunci file apa pun dengan kata sandi (AES-GCM) dan buka lagi kapan pun. Kata sandi tidak pernah keluar dari perangkatmu.
-14. **Hash Generator** — Hash teks & file: MD5, SHA, SHA-3, RIPEMD-160, CRC-32 + periksa checksum.
-15. **HMAC Generator** — Buat HMAC-SHA256/SHA-512 dari teks + secret key.
-16. **IP & ASN Intelligence** — Lookup IP: ASN, organisasi jaringan, negara, dan status bogon.
-17. **Jejak Digital** — Lihat apa yang bisa disimpulkan penjahat dari info pribadimu yang tersebar publik.
-18. **Kamus Modus Penipuan** — Kenali 8 modus penipuan populer di Indonesia: ciri-ciri & cara menghindarnya.
-19. **Kekuatan PIN** — Cek seberapa kuat PIN kamu, 100% offline.
-20. **Kuis Phising** — Uji kemampuanmu membedakan email asli vs phising.
-21. **Kuis Rekayasa Sosial** — Uji kewaspadaanmu: kenali 8 trik rekayasa sosial di telepon, SMS, chat & QR.
-22. **Buat Pasangan Kunci RSA** — Buat pasangan kunci publik & privat RSA langsung di perangkat, tanpa dikirim ke mana-mana.
-23. **Passphrase Indonesia** — Passphrase kata Indonesia yang kuat.
-24. **Password Generator** — Buat password kuat yang susah ditebak.
-25. **Cek Kekuatan Password** — Ukur seberapa kuat password kamu.
-26. **Pesan Hancur Sendiri** — Kirim pesan rahasia lewat tautan terenkripsi. Tanpa server, tanpa akun.
-27. **Respons Insiden** — Panduan langkah demi langkah saat akun sosmed, email, atau e-wallet diretas.
-28. **Simulator Scam OTP** — Simulasi chat: 'CS bank' minta kode OTP. Uji pilihanmu, aman tanpa risiko.
-29. **Tebak URL Palsu** — Kuis 10 soal acak dari 24 URL: tebak URL asli atau palsu dari tampilannya.
-30. **OTP Authenticator** — Kode OTP 30-detik dari secret (kayak Google Authenticator).
-31. **UUID Generator** — Buat UUID v1, v3, v4, v5, v7 & ULID, massal sampai 1.000, plus baca UUID/ULID.
-32. **Virus Scan** — Pindai URL, file, hash, domain & IP dengan heuristik lokal.
-33. **Web Encryption** — Kunci HTML jadi file berpassword (AES-256).
-34. **Website Security Scanner** — Pindai keamanan website: header, DNS, email, TLS, secrets & exposure. 25 modul browser + 2 ditandai jujur.
+13. **Enkripsi Baja** — Enkripsi teks pakai Argon2id + AES-256-GCM, plus pembuka sandi lama dan analis sandi.
+14. **Enkripsi File** — Kunci file apa pun dengan kata sandi (AES-GCM) dan buka lagi kapan pun. Kata sandi tidak pernah keluar dari perangkatmu.
+15. **Hash Generator** — Hash teks & file: MD5, SHA, SHA-3, RIPEMD-160, CRC-32 + periksa checksum.
+16. **HMAC Generator** — Buat HMAC-SHA256/SHA-512 dari teks + secret key.
+17. **IP & ASN Intelligence** — Lookup IP: ASN, organisasi jaringan, negara, dan status bogon.
+18. **Jejak Digital** — Lihat apa yang bisa disimpulkan penjahat dari info pribadimu yang tersebar publik.
+19. **Kamus Modus Penipuan** — Kenali 8 modus penipuan populer di Indonesia: ciri-ciri & cara menghindarnya.
+20. **Kekuatan PIN** — Cek seberapa kuat PIN kamu, 100% offline.
+21. **Kuis Phising** — Uji kemampuanmu membedakan email asli vs phising.
+22. **Kuis Rekayasa Sosial** — Uji kewaspadaanmu: kenali 8 trik rekayasa sosial di telepon, SMS, chat & QR.
+23. **Buat Pasangan Kunci RSA** — Buat pasangan kunci publik & privat RSA langsung di perangkat, tanpa dikirim ke mana-mana.
+24. **Passphrase Indonesia** — Passphrase kata Indonesia yang kuat.
+25. **Password Generator** — Buat password kuat yang susah ditebak.
+26. **Cek Kekuatan Password** — Ukur seberapa kuat password kamu.
+27. **Pesan Hancur Sendiri** — Kirim pesan rahasia lewat tautan terenkripsi. Tanpa server, tanpa akun.
+28. **Respons Insiden** — Panduan langkah demi langkah saat akun sosmed, email, atau e-wallet diretas.
+29. **Simulator Scam OTP** — Simulasi chat: 'CS bank' minta kode OTP. Uji pilihanmu, aman tanpa risiko.
+30. **Tebak URL Palsu** — Kuis 10 soal acak dari 24 URL: tebak URL asli atau palsu dari tampilannya.
+31. **OTP Authenticator** — Kode OTP 30-detik dari secret (kayak Google Authenticator).
+32. **UUID Generator** — Buat UUID v1, v3, v4, v5, v7 & ULID, massal sampai 1.000, plus baca UUID/ULID.
+33. **Virus Scan** — Pindai URL, file, hash, domain & IP dengan heuristik lokal.
+34. **Web Encryption** — Kunci HTML jadi file berpassword (AES-256).
+35. **Website Security Scanner** — Pindai keamanan website: header, DNS, email, TLS, secrets & exposure. 25 modul browser + 2 ditandai jujur.
 
 ## Sains (24)
 
