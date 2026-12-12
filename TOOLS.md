@@ -1,6 +1,6 @@
 # Daftar Tools Adip Tools
 
-> 1271 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
+> 1272 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
 
 ## Ringkasan kategori
 
@@ -27,9 +27,9 @@
 | Otomotif | 16 |
 | Rumah | 15 |
 | Masak | 9 |
+| OSINT | 9 |
 | Travel | 9 |
-| OSINT | 8 |
-| **Total** | **1271** |
+| **Total** | **1272** |
 
 ## Data Langsung (140)
 
@@ -1348,6 +1348,18 @@
 8. **Timer Seduh Kopi/Teh** — Timer seduh per tahap: V60, french press, tubruk, sampai teh.
 9. **Waktu Masak Daging** — Perkiraan waktu panggang atau rebus dari jenis dan berat daging.
 
+## OSINT (9)
+
+1. **Laporan Domain** — Kumpulkan pendaftaran domain, DNS, dan jejak arsip jadi satu laporan siap simpan.
+2. **Dork Builder** — Rakit query pencarian lanjutan (site:, inurl:, filetype:) buat riset terbuka.
+3. **Email Intel** — Bedah satu alamat email: penyedia, alias, MX domain, dan avatar Gravatar.
+4. **Jejak Akun** — Lacak satu nama pengguna di 23 situs dengan aturan terverifikasi dan tingkat keyakinan.
+5. **Urai NIK** — Baca 16 digit NIK: provinsi, tanggal lahir, jenis kelamin, dan validitas tanggalnya.
+6. **Nomor HP Intel** — Rapikan nomor HP Indonesia ke format resmi dan tebak operatornya dari prefix.
+7. **OSINT Hub** — Satu target masuk, semua modul jalan berurutan, hasil tersimpan otomatis.
+8. **Laporan Username** — Cek satu nama pengguna di banyak platform sekaligus, lalu simpan jadi laporan.
+9. **Variasi Username** — Buat kemungkinan nama pengguna dari nama orang, buat lacak akun yang sama.
+
 ## Travel (9)
 
 1. **Anggaran Trip** — Rencana anggaran perjalanan: total, per hari, dan per orang.
@@ -1359,17 +1371,6 @@
 7. **Perencana Road Trip** — Rencanakan road trip: jarak, lama nyetir, bensin, biaya, dan saran istirahatnya.
 8. **Peta Negara yang Dikunjungi** — Tandai negara yang pernah kamu kunjungi, lihat progresmu per region dan berapa persen dunia yang sudah dijelajahi.
 9. **Visualisasi Timeline Google Maps** — Lihat ringkasan perjalananmu dari file ekspor Timeline Google Maps (Takeout): jarak, hari aktif, dan grafik per bulan.
-
-## OSINT (8)
-
-1. **Laporan Domain** — Kumpulkan pendaftaran domain, DNS, dan jejak arsip jadi satu laporan siap simpan.
-2. **Dork Builder** — Rakit query pencarian lanjutan (site:, inurl:, filetype:) buat riset terbuka.
-3. **Email Intel** — Bedah satu alamat email: penyedia, alias, MX domain, dan avatar Gravatar.
-4. **Urai NIK** — Baca 16 digit NIK: provinsi, tanggal lahir, jenis kelamin, dan validitas tanggalnya.
-5. **Nomor HP Intel** — Rapikan nomor HP Indonesia ke format resmi dan tebak operatornya dari prefix.
-6. **OSINT Hub** — Satu target masuk, semua modul jalan berurutan, hasil tersimpan otomatis.
-7. **Laporan Username** — Cek satu nama pengguna di banyak platform sekaligus, lalu simpan jadi laporan.
-8. **Variasi Username** — Buat kemungkinan nama pengguna dari nama orang, buat lacak akun yang sama.
 
 ## Cara menambah tool
 

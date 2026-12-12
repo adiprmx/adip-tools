@@ -920,6 +920,7 @@ export const manifestDetails = {
   "domain-laporan": ["Kumpulkan pendaftaran domain, DNS, dan jejak arsip jadi satu laporan siap simpan.","domain,whois,rdap,dns,mx,ns,txt,arsip,wayback,osint,laporan"],
   "dork-builder": ["Rakit query pencarian lanjutan (site:, inurl:, filetype:) buat riset terbuka.","osint,dork,google dork,site,inurl,filetype,search,pencarian lanjutan"],
   "email-intel": ["Bedah satu alamat email: penyedia, alias, MX domain, dan avatar Gravatar.","email,osint,gravatar,mx,domain,alias,disposable,cek email,penyedia"],
+  "jejak-akun": ["Lacak satu nama pengguna di 23 situs dengan aturan terverifikasi dan tingkat keyakinan.","jejak,akun,username,sherlock,osint,lacak,profil,keyakinan,bukti"],
   "nik-urai": ["Baca 16 digit NIK: provinsi, tanggal lahir, jenis kelamin, dan validitas tanggalnya.","nik,ktp,e-ktp,nomor induk kependudukan,provinsi,tanggal lahir,osint,validasi"],
   "nomor-hp-intel": ["Rapikan nomor HP Indonesia ke format resmi dan tebak operatornya dari prefix.","nomor hp,operator,telkomsel,indosat,xl,axis,tri,smartfren,prefix,e164,osint"],
   "osint-hub": ["Satu target masuk, semua modul jalan berurutan, hasil tersimpan otomatis.","osint,hub,otomatis,automasi,sinkron,rekam jejak,laporan,semua modul"],

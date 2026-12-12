@@ -1,0 +1,8 @@
+# Cloudflare Worker — relay OSINT (ADIP Tools)
+# Deploy: wrangler deploy
+name = "osint-relay"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Tidak ada binding, tidak ada secret: Worker ini memang tanpa kredensial.
+# URL hasil deploy ditempel di tool Jejak Akun (kolom "Relay sendiri").

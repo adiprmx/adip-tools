@@ -923,6 +923,7 @@ export const manifest = [
   {"id":"domain-laporan","name":"Laporan Domain","cat":"osint","icon":"🌐","file":"tools/osint/domain-laporan.js","since":"6.23.0","online":true},
   {"id":"dork-builder","name":"Dork Builder","cat":"osint","icon":"🎯","file":"tools/osint/dork-builder.js","since":"6.23.0"},
   {"id":"email-intel","name":"Email Intel","cat":"osint","icon":"✉️","file":"tools/osint/email-intel.js","since":"6.23.0"},
+  {"id":"jejak-akun","name":"Jejak Akun","cat":"osint","icon":"🕵️","file":"tools/osint/jejak-akun.js","since":"6.23.0","online":true},
   {"id":"nik-urai","name":"Urai NIK","cat":"osint","icon":"🪪","file":"tools/osint/nik-urai.js","since":"6.23.0"},
   {"id":"nomor-hp-intel","name":"Nomor HP Intel","cat":"osint","icon":"📱","file":"tools/osint/nomor-hp-intel.js","since":"6.23.0"},
   {"id":"osint-hub","name":"OSINT Hub","cat":"osint","icon":"🛰️","file":"tools/osint/osint-hub.js","since":"6.23.0","online":true},

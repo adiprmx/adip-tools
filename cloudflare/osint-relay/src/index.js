@@ -1,0 +1,128 @@
+/* Cloudflare Worker — relay OSINT untuk ADIP Tools.
+
+   Kenapa perlu: browser menolak membaca respons situs lain yang tidak
+   membuka CORS. Worker ini jadi perantara milik kamu sendiri — bukan
+   API pihak ketiga, bukan layanan orang lain.
+
+   Aturan keamanan (ini yang membedakan relay dari "open proxy"):
+     1. Hanya GET.
+     2. Hanya https.
+     3. Tujuan WAJIB ada di HOST_IZIN di bawah. Daftar ini disalin dari
+        js/osint-situs.js; menambah situs = tambah di dua tempat.
+     4. Redirect diikuti manual, tiap lompatan diperiksa hostnya.
+     5. Respons dibatasi 200 KB dan 8 detik.
+     6. Tidak meneruskan cookie, authorization, atau header asal klien.
+     7. Jawaban diberi Access-Control-Allow-Origin: * supaya bisa dibaca
+        halaman ADIP Tools — tapi hanya untuk URL yang lolos daftar di atas.
+
+   Deploy:
+     wrangler deploy
+   Lalu tempel URL Worker-nya di tool Jejak Akun (kolom "Relay sendiri").
+*/
+
+const HOST_IZIN = new Set([
+  'api.github.com',
+  'dev.to',
+  'api.chess.com',
+  'hacker-news.firebaseio.com',
+  'gitlab.com',
+  'public.api.bsky.app',
+  'codeberg.org',
+  'hub.docker.com',
+  'huggingface.co',
+  'www.youtube.com',
+  'soundcloud.com',
+  'replit.com',
+  'genius.com',
+]);
+
+const BATAS_BYTE = 200 * 1024;
+const BATAS_MS = 8000;
+const MAKS_LOMPAT = 3;
+
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, OPTIONS',
+  'Access-Control-Allow-Headers': 'Accept',
+  'Access-Control-Max-Age': '86400',
+};
+
+function tolak(pesan, kode) {
+  return new Response(pesan + '\n', {
+    status: kode || 400,
+    headers: { ...CORS, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+}
+
+function boleh(url) {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'https:') return false;
+    if (u.username || u.password) return false;
+    return HOST_IZIN.has(u.hostname);
+  } catch (e) {
+    return false;
+  }
+}
+
+export default {
+  async fetch(request) {
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    if (request.method !== 'GET') return tolak('Hanya GET.', 405);
+
+    const target = new URL(request.url).searchParams.get('url');
+    if (!target) return tolak('Parameter url wajib diisi.');
+    if (!boleh(target)) return tolak('Tujuan tidak ada di daftar izin relay ini.', 403);
+
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), BATAS_MS);
+
+    let kini = target;
+    try {
+      for (let lompat = 0; lompat <= MAKS_LOMPAT; lompat++) {
+        const r = await fetch(kini, {
+          signal: ctrl.signal,
+          method: 'GET',
+          redirect: 'manual',
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (compatible; AdipToolsOSINT/1.0)',
+            Accept: '*/*',
+            'Accept-Language': 'id,en;q=0.8',
+          },
+        });
+
+        if (r.status >= 300 && r.status < 400) {
+          const lokasi = r.headers.get('Location');
+          if (!lokasi) break;
+          const berikut = new URL(lokasi, kini).toString();
+          if (!boleh(berikut)) return tolak('Redirect keluar dari daftar izin: ' + berikut, 403);
+          kini = berikut;
+          continue;
+        }
+
+        const buf = await r.arrayBuffer();
+        if (buf.byteLength > BATAS_BYTE) {
+          return new Response(buf.slice(0, BATAS_BYTE), {
+            status: r.status,
+            headers: { ...CORS, 'Content-Type': r.headers.get('Content-Type') || 'text/plain; charset=utf-8', 'X-Relay-Potong': '1', 'Cache-Control': 'no-store' },
+          });
+        }
+        return new Response(buf, {
+          status: r.status,
+          headers: {
+            ...CORS,
+            'Content-Type': r.headers.get('Content-Type') || 'text/plain; charset=utf-8',
+            'X-Relay-Tujuan': kini,
+            'Cache-Control': 'no-store',
+          },
+        });
+      }
+      return tolak('Terlalu banyak redirect.', 508);
+    } catch (e) {
+      const habis = e && e.name === 'AbortError';
+      return tolak(habis ? 'Lewat ' + BATAS_MS / 1000 + ' detik tanpa jawaban.' : 'Gagal menghubungi tujuan.', 504);
+    } finally {
+      clearTimeout(timer);
+    }
+  },
+};

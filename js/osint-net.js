@@ -14,6 +14,8 @@
    - Tidak ada token, tidak ada API key, tidak ada proxy.
    ============================================================ */
 
+import { HOST_DIIZINKAN, HOST_TANPA_RELAY } from './osint-situs.js';
+
 export const TIMEOUT_MS = 9000;
 
 /* Daftar putih host yang dikenal publik dan mengizinkan CORS.
@@ -34,12 +36,26 @@ export const HOST_IZIN = new Set([
   'ipwho.is',
 ]);
 
+/* Relay milik sendiri (Cloudflare Worker). Tanpa relay, tool hanya bisa
+   menghubungi API yang memang membuka CORS. Dengan relay, situs yang
+   menolak CORS tetap bisa diperiksa — lewat infrastruktur pengguna
+   sendiri, bukan lewat API pihak ketiga. */
+let _relay = null;
+export function setRelay(url) {
+  _relay = url ? String(url).replace(/\/+$/, '') : null;
+}
+export function relaySekarang() {
+  return _relay;
+}
+
 export function hostDiizinkan(url) {
   try {
     const u = new URL(url);
     if (u.protocol !== 'https:') return false;
     if (u.username || u.password) return false;
-    return HOST_IZIN.has(u.hostname);
+    // Dua sumber: daftar umum (tool lain) + host yang sudah diukur
+    // membuka CORS di dataset OSINT.
+    return HOST_IZIN.has(u.hostname) || HOST_TANPA_RELAY.has(u.hostname);
   } catch (e) {
     return false;
   }
@@ -49,29 +65,39 @@ export function hostDiizinkan(url) {
    Mengembalikan { ok, status, data, teks, pesan }. Tidak pernah throw
    untuk kegagalan jaringan biasa. */
 export async function ambil(url, { json = true, sinyalInduk = null } = {}) {
-  if (!hostDiizinkan(url)) {
-    return { ok: false, status: 0, pesan: 'Host tidak ada di daftar izin tool ini.' };
+  const langsung = hostDiizinkan(url);
+  let tujuan = url;
+  let lewatRelay = false;
+  if (!langsung) {
+    if (!_relay) return { ok: false, status: 0, pesan: 'Situs ini menolak CORS dan relay belum diisi.' };
+    const host = (() => { try { return new URL(url).hostname; } catch (e) { return null; } })();
+    if (!host || !HOST_DIIZINKAN.includes(host)) {
+      return { ok: false, status: 0, pesan: 'Host tidak ada di dataset tool ini — relay menolak tujuan di luar daftar.' };
+    }
+    tujuan = _relay + '?url=' + encodeURIComponent(url);
+    lewatRelay = true;
   }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   const batalkan = () => ctrl.abort();
   if (sinyalInduk) sinyalInduk.addEventListener('abort', batalkan, { once: true });
   try {
-    const r = await fetch(url, { signal: ctrl.signal, headers: { Accept: json ? 'application/json' : 'text/plain' } });
+    const r = await fetch(tujuan, { signal: ctrl.signal, headers: { Accept: json ? 'application/json' : 'text/plain' } });
     const teks = await r.text();
     let data = null;
     if (json) {
       try { data = JSON.parse(teks); } catch (e) { data = null; }
     }
-    return { ok: r.ok, status: r.status, data, teks };
+    return { ok: r.ok, status: r.status, data, teks, lewatRelay };
   } catch (e) {
     const habis = e && e.name === 'AbortError';
     return {
       ok: false,
       status: 0,
+      lewatRelay,
       pesan: habis
         ? 'Lewat ' + Math.round(TIMEOUT_MS / 1000) + ' detik, tidak ada jawaban. Server mungkin memblokir atau lambat.'
-        : 'Gagal menghubungi server (biasanya diblokir CORS atau tidak ada internet).',
+        : (lewatRelay ? 'Relay tidak menjawab. Cek alamat Worker-nya masih hidup.' : 'Gagal menghubungi server (biasanya diblokir CORS atau tidak ada internet).'),
     };
   } finally {
     clearTimeout(timer);
