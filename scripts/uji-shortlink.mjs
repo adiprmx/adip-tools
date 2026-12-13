@@ -185,12 +185,20 @@ async function bongkar(url) {
 /* Contoh tautan NYATA (publik, dari README repo) — supaya uji tidak cuma
    mengandalkan API pembuatan yang sering diblokir Cloudflare.
    Diperbarui 13 Des 2026 dari GitHub code search. */
-const UJI_NYATA = [
+import fs from 'node:fs';
+
+let UJI_NYATA = [
   ['bit.ly', 'http://bit.ly/2b8AxhF'],
   ['bit.ly', 'http://bit.ly/2cmqAPy'],
   ['s.id', 'https://s.id/vftesseract'],
   ['s.id', 'https://s.id/cermindiskusi'],
 ];
+try {
+  const f = JSON.parse(fs.readFileSync(new URL('./fixtures-shortlink.json', import.meta.url), 'utf8'));
+  if (Array.isArray(f.tautan) && f.tautan.length) {
+    UJI_NYATA = f.tautan.map((t) => [t.layanan, t.url]);
+  }
+} catch (e) { /* pakai daftar bawaan kalau berkas tidak ada */ }
 
 async function main() {
   console.log('Menguji pembongkaran shortlink, target = ' + TARGET + '\n');
