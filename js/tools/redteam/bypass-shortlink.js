@@ -497,8 +497,14 @@ export function render(root) {
   }
 
   let r = '';
-  try { r = localStorage.getItem(RELAY_KEY) || ''; } catch (e) { r = ''; }
+  try {
+    r = localStorage.getItem(RELAY_KEY) || '';
+    inCookie.value = localStorage.getItem('shortlink.cookie') || '';
+  } catch (e) { r = ''; }
   inRelay.value = r;
+  inCookie.addEventListener('change', () => {
+    try { localStorage.setItem('shortlink.cookie', inCookie.value.trim()); } catch (e) { /* penuh */ }
+  });
   inUrl.addEventListener('keydown', (e) => { if (e.key === 'Enter') jalan(); });
 
   /* Jalur cepat: daftar yang paling sering ditemui, lengkap kelasnya.

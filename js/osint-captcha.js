@@ -88,9 +88,16 @@ export async function mintaToken({ penyedia, kunci, jenis, halaman, sitekey, aks
   if (penyedia === 'nopecha') {
     const tipeNope = { turnstile: 'turnstile', recaptcha2: 'recaptcha2', recaptcha3: 'recaptcha3', hcaptcha: 'hcaptcha' }[jenis] || 'turnstile';
     const badan = { type: tipeNope, sitekey, url: halaman, ...(kunci ? { key: kunci } : {}) };
-    const kirim = await kirimJson('https://api.nopecha.com/token', badan);
-    const d = kirim.data || {};
-    if (d.error) return { ok: false, pesan: d.message || ('error ' + d.error) + (d.error === 11 ? ' — kuota IP habis, coba nanti atau pakai key gratis' : '') };
+    /* NopeCHA gratis dibatasi per IP (error 11). Dicoba ulang dengan jeda:
+       30s lalu 60s, karena kuota kadang pulih cepat. */
+    let kirim = await kirimJson('https://api.nopecha.com/token', badan);
+    let d = kirim.data || {};
+    for (let coba = 0; d.error === 11 && coba < 2; coba++) {
+      await tidur(coba === 0 ? 30000 : 60000);
+      kirim = await kirimJson('https://api.nopecha.com/token', badan);
+      d = kirim.data || {};
+    }
+    if (d.error) return { ok: false, pesan: (d.message || ('error ' + d.error)) + (d.error === 11 ? ' — kuota IP masih habis; isi key NopeCHA gratis atau tunggu' : '') };
     const id = d.data;
     if (!id) return { ok: false, pesan: 'tanpa id tugas' };
     for (let i = 0; i < Math.ceil(batasDetik / 3); i++) {
