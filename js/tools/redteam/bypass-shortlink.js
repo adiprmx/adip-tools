@@ -148,13 +148,14 @@ export function render(root) {
     return v ? v.replace(/\/+$/, '') : null;
   }
 
-  async function ambil(url) {
+  async function ambil(url, opsi) {
     const r = relay();
     if (!r) return { ok: false, pesan: 'relay kosong' };
+    const ua = opsi && Number.isFinite(opsi.ua) ? '&ua=' + opsi.ua : '';
     const c = new AbortController();
     const t = setTimeout(() => c.abort(), 20000);
     try {
-      const res = await fetch(r + '?url=' + encodeURIComponent(url), { signal: c.signal });
+      const res = await fetch(r + '?url=' + encodeURIComponent(url) + ua, { signal: c.signal });
       const teks = await res.text();
       const info = res.headers.get('X-Relay-Info') || '';
       let hdr = null;
@@ -165,6 +166,86 @@ export function render(root) {
       clearTimeout(t);
       return { ok: false, pesan: e && e.name === 'AbortError' ? 'timeout' : 'gagal konek' };
     }
+  }
+
+
+  /* ---------------- ekstraktor universal ----------------
+     Bukan cuma pola redirect: semua URL di teks, base64, dan hex ikut
+     dikumpulkan lalu diberi skor. Tujuannya supaya halaman perantara
+     yang "menyembunyikan" tujuan dalam bentuk aneh tetap terbaca. */
+  function ekstrakUniversal(teks, dasar, hostDasar) {
+    const kandidat = [];
+    const push = (url, cara, bonus) => {
+      if (!url || !/^https?:\/\//i.test(url)) return;
+      let host = '';
+      try { host = new URL(url).hostname; } catch (e) { return; }
+      if (host === hostDasar) return;
+      if (/\.(png|jpe?g|gif|svg|webp|css|js|woff2?|ttf|ico)(\?|$)/i.test(url)) return;
+      let skor = bonus || 0;
+      skor += 2;
+      if (!/^\/$/.test(new URL(url).pathname)) skor += 1;
+      if (/short|adf|ouo|shrink|linkvertise|sfile|mboost|clk\.sh|gestyy|gplinks|bini?link|s\.id/i.test(host)) skor -= 4;
+      kandidat.push({ url, cara, skor });
+    };
+
+    /* a. semua URL mentah */
+    (teks.match(/https?:\/\/[^\s"'<>)\\]+/g) || []).slice(0, 120).forEach((u) => push(u, 'URL di teks'));
+
+    /* b. base64 yang berisi http */
+    (teks.match(/[A-Za-z0-9+/=_-]{20,400}/g) || []).slice(0, 60).forEach((b) => {
+      const d = b64(b);
+      if (!d) return;
+      const m = /https?:\/\/[^\s"'<>]+/.exec(d);
+      if (m) push(m[0], 'base64 tersembunyi');
+    });
+
+    /* c. hex yang berisi http */
+    (teks.match(/\b[0-9a-fA-F]{20,600}\b/g) || []).slice(0, 40).forEach((h) => {
+      if (h.length % 2) return;
+      let d = '';
+      for (let i = 0; i < h.length; i += 2) d += String.fromCharCode(parseInt(h.substr(i, 2), 16));
+      const m = /https?:\/\/[^\s"'<>]+/.exec(d);
+      if (m) push(m[0], 'hex tersembunyi');
+    });
+
+    /* d. potongan JSON escape */
+    (teks.match(/https?:\\\/\\\/[^\s"'<>]+/g) || []).slice(0, 40).forEach((u) => push(u.replace(/\\\//g, '/'), 'JSON escape'));
+
+    const unik = new Map();
+    kandidat.forEach((k) => { if (!unik.has(k.url) || unik.get(k.url).skor < k.skor) unik.set(k.url, k); });
+    return [...unik.values()].sort((a, b) => b.skor - a.skor);
+  }
+
+  /* ---------------- banyak rute ----------------
+     Relay (3 UA) -> r.jina.ai (render) -> arsip Wayback.
+     Yang mati dicatat, bukan disembunyikan. */
+  async function cobaSemuaRute(url) {
+    const hasil = [];
+    for (let n = 0; n < 3; n++) {
+      const r = await ambil(url, { ua: n });
+      if (r.ok) { hasil.push({ cara: 'relay ua' + n, teks: r.teks || '', final: null }); break; }
+      hasil.push({ cara: 'relay ua' + n + ' (gagal)', teks: r.teks || '', final: null, gagal: true });
+    }
+    const j = await ambil('https://r.jina.ai/' + url);
+    if (j.ok) {
+      const teks = j.teks || '';
+      const mf = /^Final URL:\s*(\S+)/im.exec(teks) || /^URL Source:\s*(\S+)/im.exec(teks);
+      hasil.push({ cara: 'r.jina.ai', teks, final: mf ? mf[1].trim() : null });
+    } else {
+      hasil.push({ cara: 'r.jina.ai (gagal)', teks: '', final: null, gagal: true });
+    }
+    const wb = await ambil('https://archive.org/wayback/available?url=' + encodeURIComponent(url));
+    if (wb.ok && wb.teks) {
+      try {
+        const d = JSON.parse(wb.teks);
+        const snap = d && d.archived_snapshots && d.archived_snapshots.closest && d.archived_snapshots.closest.url;
+        if (snap) {
+          const ar = await ambil(snap);
+          if (ar.ok) hasil.push({ cara: 'arsip Wayback', teks: ar.teks || '', final: null });
+        } else hasil.push({ cara: 'arsip Wayback (kosong)', teks: '', final: null, gagal: true });
+      } catch (e) { hasil.push({ cara: 'arsip Wayback (gagal baca)', teks: '', final: null, gagal: true }); }
+    }
+    return hasil;
   }
 
   async function jalan() {
@@ -178,61 +259,45 @@ export function render(root) {
     const host = (() => { try { return new URL(awal).hostname; } catch (e) { return ''; } })();
     const info = kenali(host);
     const hop = [];
+    const hopKe = [];
     let kini = awal;
     let selesai = false;
     try {
       for (let putaran = 0; putaran < MAKS_PUTARAN; putaran++) {
         status.textContent = 'Putaran ' + (putaran + 1) + ': ' + kini.slice(0, 60);
-        const r = await ambil(kini);
-        /* 403/503 bukan alasan menyerah: dicoba lewat render server-side dulu
-           di bawah. Baru dinyatakan gagal kalau jalur kedua juga kosong. */
-        const bolehJina = !r.ok;
-
-        const rantai = (r.hdr && Array.isArray(r.hdr.rantai)) ? r.hdr.rantai : [];
-        rantai.forEach((u) => {
-          if (u && u !== kini && !hop.some((x) => x.ke === u)) hop.push({ dari: hop.length ? hop[hop.length - 1].ke : kini, ke: u, cara: 'redirect HTTP', status: 301 });
-        });
-        const sesudahRedirect = rantai.length ? rantai[rantai.length - 1] : kini;
-        if (sesudahRedirect !== kini) { kini = sesudahRedirect; hop.push({ dari: kini, ke: kini, cara: 'redirect HTML', status: 200 }); }
-
-        let html = r.teks || '';
-        let caraHop = '';
-
-        /* Jalur kedua: kalau relay dihentikan Cloudflare/403, kirim lewat
-           r.jina.ai (render server-side milik pihak lain). Dia membuka
-           halaman itu dari IP-nya sendiri dan menuliskan URL akhirnya. */
-        const kenaChallenge = bolehJina || /Just a moment|challenge-platform|cf-browser-verification/i.test(html);
-        if (kenaChallenge) {
-          status.textContent = 'Cloudflare di jalur langsung — coba render server-side…';
-          const j = await ambil('https://r.jina.ai/' + kini);
-          if (j.ok && j.teks) {
-            const mFinal = /^Final URL:\s*(\S+)/im.exec(j.teks) || /^URL Source:\s*(\S+)/im.exec(j.teks);
-            const target = mFinal ? mFinal[1].trim() : null;
-            if (target && target !== kini) {
-              hop.push({ dari: kini, ke: target, cara: 'render server-side', status: 200 });
-              kini = target;
-              caraHop = 'render server-side';
-              if (!/short|ouo|adf|linkvertise|shrink|exe\.io|tl\.|clk|sfl|mboost|bit\.ly|tinyurl|is\.gd|s\.id/i.test(target)) { selesai = true; break; }
-              continue;
-            }
-            html = j.teks;
-          } else if (!r.ok) {
-            hop.push({ dari: kini, ke: null, cara: 'gagal', status: r.status || 0, pesan: r.pesan || (j.pesan || 'jalur kedua gagal') });
-            break;
+        /* Coba SEMUA rute sekaligus, lalu pilih kandidat terbaik dari
+           gabungan hasilnya. Tidak ada rute yang dianggap penentu. */
+        const rute = await cobaSemuaRute(kini);
+        const hostKini = (() => { try { return new URL(kini).hostname; } catch (e) { return ''; } })();
+        const kumpulan = [];
+        rute.forEach((r) => {
+          if (r.gagal) { hopKe.push({ cara: r.cara, hasil: 'kosong' }); return; }
+          hopKe.push({ cara: r.cara, hasil: (r.final ? 'final: ' + r.final : 'teks ' + (r.teks || '').length + ' B') });
+          if (r.final && r.final !== kini) kumpulan.push({ url: r.final, cara: r.cara + ' → final URL', skor: 9 });
+          if (r.teks) {
+            dariHtml(r.teks, r.final || kini).forEach((k) => kumpulan.push({ url: k.url, cara: k.cara, skor: 6 }));
+            ekstrakUniversal(r.teks, r.final || kini, hostKini).forEach((k) => kumpulan.push({ url: k.url, cara: k.cara, skor: k.skor }));
           }
-        }
+        });
 
-        if (!r.ok && !html) { hop.push({ dari: kini, ke: null, cara: 'gagal', status: 0, pesan: r.pesan }); break; }
-
-        const kandidat = dariHtml(html, kini);
+        const petaK = new Map();
+        kumpulan.forEach((k) => {
+          if (!k.url || k.url === kini) return;
+          const lamaK = petaK.get(k.url);
+          if (!lamaK || lamaK.skor < k.skor) petaK.set(k.url, k);
+        });
+        const kandidat = [...petaK.values()].sort((a, b) => b.skor - a.skor);
         if (!kandidat.length) { selesai = true; break; }
-
         const target = kandidat[0];
-        hop.push({ dari: kini, ke: target.url, cara: caraHop || target.cara, status: 200 });
+        hop.push({ dari: kini, ke: target.url, cara: target.cara, status: 200 });
         kini = target.url;
 
         /* kalau target sudah bukan halaman pembuka, berhenti setelah satu cek */
-        if (!/short|ouo|adf|linkvertise|shrink|exe\.io|tl\.|clk|sfl|mboost|bit\.ly|tinyurl|is\.gd|s\.id/i.test(target.url)) { selesai = true; break; }
+        /* Uji HOST-nya saja. Dulu path ikut diuji, sehingga target seperti
+           example.com/uji-shortlink dianggap pemendek dan rantai berlanjut
+           ke tautan di dalam halaman tujuan (over-reach). */
+        const hostTarget = (() => { try { return new URL(target.url).hostname; } catch (e) { return ''; } })();
+        if (!/short|ouo|adf\.ly|linkvertise|shrink|exe\.io|mboost|bit\.ly|tinyurl|is\.gd|clck|da\.gd|v\.gd|s\.id|bicolink|gestyy|loot|gplinks|tnlink|tii\.|oii\.|sfile/i.test(hostTarget)) { selesai = true; break; }
       }
 
       const akhir = kini;
@@ -261,6 +326,12 @@ export function render(root) {
           + '<b>' + (i + 1) + '.</b> <span class="hint">' + T.esc(x.cara || '-') + '</span>'
           + '<div style="word-break:break-all">' + T.esc(x.ke || x.pesan || '-') + '</div></div>').join('');
       box.appendChild(rantaiEl);
+
+      const ruteEl = T.el('<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12.5px;font-weight:650">Rute yang dicoba (' + hopKe.length + ')</summary></details>');
+      const isiRute = T.el('<div style="padding-top:6px"></div>');
+      isiRute.innerHTML = hopKe.map((h) => '<div class="hint" style="padding:3px 0;word-break:break-all">' + T.esc(h.cara) + ' — ' + T.esc(String(h.hasil).slice(0, 90)) + '</div>').join('');
+      ruteEl.appendChild(isiRute);
+      box.appendChild(ruteEl);
 
       box.appendChild(T.row(
         T.copyBtn(() => akhir, 'Salin tujuan akhir'),
