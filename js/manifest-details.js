@@ -1118,6 +1118,7 @@ export const manifestDetails = {
   "wishlist": ["Daftar barang impian + progress nabung.","wishlist,impian,nabung,target,belanja"],
   "word-ke-html": ["Ubah dokumen Word jadi kode HTML, atau halaman HTML jadi dokumen Word.","word ke html,docx ke html,konversi word,kode html,html ke word,html ke docx,halaman web ke word,konversi html,word,html"],
   "bypass-shortlink": ["Buka tautan pendek berlapis: redirect, meta, script, base64, ysmm — dengan rantai hop.","shortlink,bypass,pemendek,redirect,ouo,adfly,linkvertise,unshorten,redteam"],
+  "captcha-solver": ["Minta token reCAPTCHA/hCaptcha/Turnstile lewat capsolver, yescaptcha, atau 2captcha.","captcha,solver,turnstile,recaptcha,hcaptcha,capsolver,2captcha,bypass"],
   "elf-triage": ["Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.","elf,pe,binary,malware,triage,entropy,packing,reverse,forensik"],
   "favicon-probe": ["Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.","favicon,cache,visited,deteksi,privasi,fingerprint,side channel,redteam"],
   "gh-actions-audit": ["Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.","github actions,ci,cd,injection,pull_request_target,secrets,supply chain,audit"],

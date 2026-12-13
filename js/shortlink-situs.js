@@ -127,7 +127,7 @@ export const SHORTLINK = {
   'surl.id': ['B', 'Surl.id'],
   'vlink.id': ['B', 'Vlink.id'],
   'link.id': ['B', 'Link.id'],
-  'bicolink.com': ['C', 'Bicolink', 'safelink iklan Indonesia: 903rb pengguna, 1,5jt link'],
+  'bicolink.com': ['D', 'Bicolink', 'safelink iklan + Cloudflare Turnstile (terdeteksi 13 Des); pakai Captcha Solver'],
   'bico.link': ['C', 'Bicolink'],
   'lynk.id': ['B', 'Lynk.id', 'bio link; terukur 1/3'],
   'idntimes.link': ['A', 'IDN Times'],
