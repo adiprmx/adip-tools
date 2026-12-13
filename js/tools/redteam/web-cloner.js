@@ -155,6 +155,8 @@ export function render(root) {
   const inTimeout = T.input('number', 'timeout per berkas (ms)');
   inTimeout.value = '20000';
   const status = T.el('<div class="hint" style="margin:6px 0 0;white-space:pre-line" aria-live="polite"></div>');
+  const layar = T.el('<div style="margin:8px 0 0"></div>');
+  layar.innerHTML = '<div class="hint" style="line-height:1.6">Layar pratinjau muncul di sini setelah kloning selesai.</div>';
   const box = T.out();
   const btn = T.btn('Kloning + profil', jalan, true);
   const btnPra = T.btn('Pra-terbang (analisis dulu)', pra, false);
@@ -484,7 +486,7 @@ export function render(root) {
         box.appendChild(g);
       }
 
-      const wadahPreview = T.el('<div style="margin-top:12px"></div>');
+      const wadahPreview = T.el('<div></div>');
       const btnPreview = T.btn('Pratinjau hasil klon', () => {
         if (wadahPreview.querySelector('iframe')) { wadahPreview.innerHTML = ''; return; }
         const f = document.createElement('iframe');
@@ -492,6 +494,7 @@ export function render(root) {
         f.setAttribute('referrerpolicy', 'no-referrer');
         f.style.cssText = 'width:100%;height:420px;border:1px solid var(--line);border-radius:12px;background:#fff';
         f.srcdoc = htmlMandiri;
+        wadahPreview.innerHTML = '';
         wadahPreview.appendChild(T.el('<div class="hint" style="margin-bottom:6px">Pratinjau dari data lokal (data URI) — bukan memuat ulang situs asli. Interaksi bergantung JS yang tersalin.</div>'));
         wadahPreview.appendChild(f);
         wadahPreview.appendChild(T.row(
@@ -499,10 +502,12 @@ export function render(root) {
           T.btn('Tutup pratinjau', () => { wadahPreview.innerHTML = ''; }),
         ));
       }, true);
-      box.appendChild(T.row(btnPreview,
+      layar.innerHTML = '';
+      layar.appendChild(T.row(btnPreview,
         T.el('<a class="btn" href="' + T.esc(url) + '" target="_blank" rel="noopener">Buka situs asli ↗</a>'),
       ));
-      box.appendChild(wadahPreview);
+      layar.appendChild(wadahPreview);
+      layar.scrollIntoView({ block: 'nearest' });
       box.appendChild(T.row(
         T.zipBtn('kloning-' + new URL(url).hostname + '.zip', () => berkas, 'Unduh ZIP'),
         T.btn('JSON profil', () => {
@@ -536,6 +541,7 @@ export function render(root) {
   root.appendChild(T.field('Timeout per berkas (ms)', inTimeout, 'Naikkan kalau relay/situs lambat. Berkas besar butuh waktu.'));
   root.appendChild(T.field('Relay', inRelay, 'Worker milikmu. Wajib: tanpa ini semua aset diblokir CORS.'));
   root.appendChild(wadahCek);
+  root.appendChild(layar);
   root.appendChild(box);
   root.appendChild(T.el('<p class="hint" style="margin-top:14px;line-height:1.6">Yang diambil: HTML, CSS, gambar, font, dan JS. Path ditulis ulang ke folder lokal. SPA yang render di klien hanya memberi shell + bundel — itu batas teknis, bukan kelalaian tool.</p>'));
 }
