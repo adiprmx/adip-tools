@@ -1,6 +1,6 @@
 # ADIP Tools
 
-> Kumpulan 1294 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
+> Kumpulan 1302 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
 
 ## Keamanan
 
@@ -1307,6 +1307,17 @@
 - [Rasio Gigi](https://tools.adipmusic.my.id/#/t/rasio-gigi): Rasio gir dari jumlah gigi depan-belakang, plus putaran roda, torsi ke roda, dan kecepatan.
 - [Tekanan Angin Ban](https://tools.adipmusic.my.id/#/t/tekanan-angin-ban): Tekanan ban yang pas buat kendaraanmu dalam PSI, bar, dan kPa, plus konverter satuan tekanan.
 - [Validasi Nomor Rangka (VIN)](https://tools.adipmusic.my.id/#/t/validasi-nomor-rangka-vin): Cek nomor rangka 17 karakter: digit cek ISO 3779 benar atau tidak, plus tahun model dan wilayah asalnya.
+
+## Redteam
+
+- [ELF/PE Triage](https://tools.adipmusic.my.id/#/t/elf-triage): Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.
+- [Favicon Probe](https://tools.adipmusic.my.id/#/t/favicon-probe): Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.
+- [Audit GitHub Actions](https://tools.adipmusic.my.id/#/t/gh-actions-audit): Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.
+- [PII Scanner](https://tools.adipmusic.my.id/#/t/pii-scanner): Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.
+- [ReDoS Finder](https://tools.adipmusic.my.id/#/t/redos-finder): Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
+- [SAML XSW Kit](https://tools.adipmusic.my.id/#/t/saml-xsw): Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
+- [Kemiripan Dokumen](https://tools.adipmusic.my.id/#/t/similarity-hash): Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
+- [Steganalysis](https://tools.adipmusic.my.id/#/t/steganalysis): Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
 
 ## Rumah
 
