@@ -1,6 +1,7 @@
 import { h as T } from '../../core.js';
 import { laporanMarkdown, unduh } from '../../osint-net.js';
 import { kenali, KELAS_INFO, JUMLAH as JUMLAH_SHORTLINK, populerInfo } from '../../shortlink-situs.js';
+import { deteksiCaptcha, mintaToken, PENYEDIA as PENYEDIA_CAPTCHA } from '../../osint-captcha.js';
 
 /* ============================================================
    bypass-shortlink — bongkar tautan pendek berlapis.
@@ -138,6 +139,8 @@ function dariHtml(html, dasar) {
 export function render(root) {
   const inUrl = T.input('url', 'https://s.id/xxxxx atau tautan pendek lain');
   const inRelay = T.input('url', 'https://osint-relay.nama.workers.dev');
+  const inSolver = T.select([['', 'tanpa solver']].concat(PENYEDIA_CAPTCHA.map((p) => [p[0], p[1] + ' (solver)'])), '');
+  const inKunciSolver = T.input('password', 'API key solver (opsional — untuk halaman ber-captcha)');
   const status = T.el('<div class="hint" style="margin:6px 0 0;white-space:pre-line" aria-live="polite"></div>');
   const box = T.out();
   const btn = T.btn('Bongkar', jalan, true);
@@ -193,6 +196,9 @@ export function render(root) {
       skor += 2;
       if (!/^\/$/.test(new URL(url).pathname)) skor += 1;
       if (/short|adf|ouo|shrink|linkvertise|sfile|mboost|clk\.sh|gestyy|gplinks|bini?link|s\.id/i.test(host)) skor -= 4;
+      /* Host pengganggu: font/analytics/skema/embed — sering menang skor
+         padahal bukan tujuan (kejadian nyata di bicolink: fonts.googleapis). */
+      if (/^(fonts\.googleapis|fonts\.gstatic|gstatic|www\.googletagmanager|googletagmanager|google-analytics|www\.google-analytics|schema\.org|www\.youtube|youtube|youtube-nocookie|challenges\.cloudflare|www\.w3\.org|cdnjs\.cloudflare|unpkg|jsdelivr)/i.test(host)) skor -= 8;
       kandidat.push({ url, cara, skor });
     };
 
@@ -222,6 +228,25 @@ export function render(root) {
     const unik = new Map();
     kandidat.forEach((k) => { if (!unik.has(k.url) || unik.get(k.url).skor < k.skor) unik.set(k.url, k); });
     return [...unik.values()].sort((a, b) => b.skor - a.skor);
+  }
+
+  /* ---------------- captcha otomatis ----------------
+     Deteksi sitekey di HTML yang sudah kita punya, minta token dari
+     solver, lalu submit form /go/ dengan token itu. Kalau solver kosong
+     atau gagal, alur lama tetap jalan (tidak memblokir). */
+  async function cobaCaptcha(html, halaman) {
+    if (!inSolver.value || !inKunciSolver.value.trim()) return null;
+    const det = deteksiCaptcha(html);
+    if (!det.ada || !det.sitekey) return null;
+    status.textContent = 'Captcha terdeteksi (' + det.jenis + ') — minta token…';
+    const r = await mintaToken({
+      penyedia: inSolver.value, kunci: inKunciSolver.value.trim(),
+      jenis: det.jenis, halaman, sitekey: det.sitekey, relay: relay(),
+      batasDetik: 90,
+    });
+    if (!r.ok) return { gagal: r.pesan, jenis: det.jenis, sitekey: det.sitekey };
+    hopKe.push({ cara: 'captcha ' + det.jenis, hasil: 'token ' + r.token.length + ' char (' + r.detik + 's)' });
+    return { token: r.token, field: det.field, jenis: det.jenis, sitekey: det.sitekey };
   }
 
   /* ---------------- banyak rute ----------------
@@ -377,10 +402,29 @@ export function render(root) {
         if (!kandidat.length) { selesai = true; break; }
         let target = kandidat[0];
 
+        /* Kalau halaman punya captcha dan form POST, selesaikan dulu. */
+        let tokenCaptcha = null;
+        let fieldCaptcha = null;
+        {
+          const htmlUntukCaptcha = rute.map((x) => x.teks || '').join('\n');
+          const cap = await cobaCaptcha(htmlUntukCaptcha, kini);
+          if (cap && cap.token) { tokenCaptcha = cap.token; fieldCaptcha = cap.field; }
+          else if (cap && cap.gagal) hopKe.push({ cara: 'captcha ' + (cap.jenis || '?'), hasil: 'gagal: ' + String(cap.gagal).slice(0, 50) });
+        }
+        if (false) {
+          const htmlUntukCaptcha = rute.map((x) => x.teks || '').join('\n');
+          const cap = await cobaCaptcha(htmlUntukCaptcha, kini);
+          if (cap && cap.token) { tokenCaptcha = cap.token; fieldCaptcha = cap.field; }
+          else if (cap && cap.gagal) hopKe.push({ cara: 'captcha gagal', hasil: String(cap.gagal).slice(0, 60) });
+        }
+
         /* Kalau kandidat minta POST (form /go/), jalankan POST-nya dulu. */
         if (target.post) {
           status.textContent = 'Mengirim POST ke form /go/…';
-          const p = await ambil(target.url, { post: target.post });
+          const badanPost = tokenCaptcha && fieldCaptcha
+            ? target.post + '&' + fieldCaptcha + '=' + encodeURIComponent(tokenCaptcha)
+            : target.post;
+          const p = await ambil(target.url, { post: badanPost });
           if (p.ok && p.teks) {
             const lanjut = dariHtml(p.teks, target.url).concat(ekstrakUniversal(p.teks, target.url, hostKini));
             const akhirPost = (() => {
@@ -477,6 +521,8 @@ export function render(root) {
   root.appendChild(T.field('Massal', taMassal, 'Diproses dua sekaligus, maksimal 40 tautan sekali jalan.'));
   root.appendChild(status);
   root.appendChild(T.field('Tautan pendek', inUrl, 'Tempel apa adanya, termasuk https://.'));
+  root.appendChild(T.field('Solver captcha', inSolver, 'Opsional. Kalau halaman memakai Turnstile/reCAPTCHA, token diminta otomatis lalu ikut dikirim.'));
+  root.appendChild(T.field('API key solver', inKunciSolver, 'Hanya dipakai di sesi ini, tidak disimpan.'));
   root.appendChild(T.field('Relay', inRelay, 'Worker sendiri. Aktifkan CLONE_ALL=1 supaya bisa mengikuti redirect ke domain mana pun.'));
   root.appendChild(box);
   root.appendChild(T.el('<p class="hint" style="margin-top:14px;line-height:1.6">Basis data: ' + JUMLAH_SHORTLINK + ' domain (global, Indonesia, keluarga, wrapper). Urutan teknik: redirect HTTP → meta refresh → script location → ysmm adf.ly → form /go/ → JSON/data-attr → base64 ?s=. Yang gagal tetap dicatat sebagai lapisan yang dilewati.</p>'));
