@@ -64,7 +64,11 @@ let uaIndex = 0;
 /* Host berakhiran bebas (subdomain per pengguna). */
 const SUFFIX_IZIN = ['.substack.com'];
 
-const BATAS_BYTE = 200 * 1024;
+/* Batas bawaan 200 KB cukup untuk profil stack, TIDAK cukup untuk kloning:
+   bundel JS sering 1-3 MB dan terpotong = berkas rusak tanpa error.
+   Bisa dinaikkan lewat env MAX_BYTES (byte), plafon 20 MB. */
+const BATAS_BAWAAN = 200 * 1024;
+const BATAS_MAKS = 20 * 1024 * 1024;
 const BATAS_MS = 8000;
 const MAKS_LOMPAT = 3;
 
@@ -123,6 +127,7 @@ export default {
     const target = new URL(request.url).searchParams.get('url');
     if (!target) return tolak('Parameter url wajib diisi.');
     const izinSemua = env && String(env.CLONE_ALL || '') === '1';
+    const batasByte = Math.min(BATAS_MAKS, Math.max(1024, Number((env && env.MAX_BYTES) || 0) || BATAS_BAWAAN));
     if (!izinSemua && !boleh(target)) return tolak('Tujuan tidak ada di daftar izin relay ini.', 403);
     if (izinSemua && !/^https:\/\//i.test(target)) return tolak('Mode kloning hanya menerima https.', 403);
 
@@ -153,8 +158,8 @@ export default {
         }
 
         const buf = await r.arrayBuffer();
-        if (buf.byteLength > BATAS_BYTE) {
-          return new Response(buf.slice(0, BATAS_BYTE), {
+        if (buf.byteLength > batasByte) {
+          return new Response(buf.slice(0, batasByte), {
             status: r.status,
             headers: { ...CORS, 'Content-Type': r.headers.get('Content-Type') || 'text/plain; charset=utf-8', 'X-Relay-Potong': '1', 'Cache-Control': 'no-store' },
           });

@@ -49,6 +49,66 @@ function namaAman(url, dasar) {
   return pre + path.replace(/[^A-Za-z0-9._/-]/g, '_').slice(0, 180);
 }
 
+
+/* ---------------- pra-terbang: jawab dulu, unduh kemudian ----------------
+   Satu permintaan saja (HTML utama). Dari situ dihitung:
+   - berapa aset nyata yang bakal diunduh,
+   - apakah situs ini SPA (konten dirakit JS) atau HTML jadi,
+   - apakah ada gerbang login,
+   - perkiraan hasil dan waktu.
+   Tujuannya: pengguna tahu angka jujur SEBELUM menunggu. */
+export function praTerbang(html, url) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const aset = [];
+  const daftarUnik = new Set();
+  const tambah = (href, jenis) => {
+    const abs = absolut(url, href);
+    if (!abs || LEWATI.test(abs) || daftarUnik.has(abs)) return;
+    daftarUnik.add(abs);
+    aset.push({ url: abs, jenis });
+  };
+  doc.querySelectorAll('link[rel~="stylesheet"][href]').forEach((el) => tambah(el.getAttribute('href'), 'css'));
+  doc.querySelectorAll('script[src]').forEach((el) => tambah(el.getAttribute('src'), 'js'));
+  doc.querySelectorAll('img[src]').forEach((el) => tambah(el.getAttribute('src'), 'img'));
+  doc.querySelectorAll('video[src],audio[src],source[src]').forEach((el) => tambah(el.getAttribute('src'), 'media'));
+  doc.querySelectorAll('link[rel~="icon"][href],link[rel="manifest"][href]').forEach((el) => tambah(el.getAttribute('href'), 'ikon'));
+
+  const hitung = {};
+  aset.forEach((a) => { hitung[a.jenis] = (hitung[a.jenis] || 0) + 1; });
+
+  const teksTerlihat = (doc.body ? doc.body.textContent : '').replace(/\s+/g, ' ').trim();
+  const skrip = doc.querySelectorAll('script[src]').length;
+  const kosongRoot = /<(div|main)[^>]+id=["'](root|app|__next|__nuxt)["'][^>]*>\s*<\/(div|main)>/i.test(html);
+  const isSpa = kosongRoot || (teksTerlihat.length < 400 && skrip >= 2);
+  const adaLogin = doc.querySelector('input[type="password"]') !== null;
+  const adaCanvas = doc.querySelector('canvas') !== null;
+  const iframe = doc.querySelectorAll('iframe').length;
+
+  const alasan = [];
+  let skor = 100;
+  if (isSpa) { skor -= 28; alasan.push('SPA: konten dirakit JavaScript, yang tersalin cuma shell + bundel.'); }
+  if (adaLogin) { skor -= 22; alasan.push('Ada form login: relay tidak meneruskan cookie, jadi isi di balik auth tidak ikut.'); }
+  if (adaCanvas) { skor -= 14; alasan.push('Ada <canvas>: render runtime tidak bisa disalin jadi kode.'); }
+  if (teksTerlihat.length < 200) { skor -= 8; alasan.push('Teks di HTML awal sangat sedikit (' + teksTerlihat.length + ' karakter).'); }
+  if (iframe) { skor -= Math.min(12, iframe * 3); alasan.push(iframe + ' iframe: isinya beda origin, hanya tag-nya yang tersalin.'); }
+  if (aset.length > 150) { skor -= 4; alasan.push(aset.length + ' aset ditemukan: lama, tapi tetap bisa disalin.'); }
+  if (skrip >= 10) {
+    skor -= 6;
+    alasan.push(skrip + ' skrip JS: tampilan awal bisa benar, tapi interaksi (menu, form, tombol) butuh data dari API yang tidak ikut tersalin.');
+  }
+  if (/__NEXT_DATA__|__NUXT__|__SVELTEKIT/i.test(html)) {
+    alasan.push('Ada blob data framework: halaman dibangun ulang dari situ, jadi hasil statis tetap terlihat mirip untuk konten awal.');
+  }
+  skor = Math.max(25, Math.min(99, skor));
+
+  const perkiraanDetik = Math.ceil((aset.length / 6) * 1.3);
+
+  return {
+    url, aset, hitung, isSpa, adaLogin, adaCanvas, iframe,
+    teks: teksTerlihat.length, skrip, skor, alasan, perkiraanDetik,
+  };
+}
+
 export function render(root) {
   const inUrl = T.input('url', 'https://contoh.com');
   const inRelay = T.input('url', 'https://osint-relay.nama.workers.dev');
@@ -60,13 +120,19 @@ export function render(root) {
     l.querySelector('input').addEventListener('change', (e) => { cek[k] = e.target.checked; });
     wadahCek.appendChild(l);
   });
-  const inBatas = T.input('number', '60');
-  inBatas.value = '60';
+  const inBatas = T.input('number', '0 (tanpa batas)');
+  inBatas.value = '0';
+  const inParalel = T.input('number', 'paralel (6)');
+  inParalel.value = '6';
+  const inTimeout = T.input('number', 'timeout per berkas (ms)');
+  inTimeout.value = '20000';
   const status = T.el('<div class="hint" style="margin:6px 0 0;white-space:pre-line" aria-live="polite"></div>');
   const box = T.out();
   const btn = T.btn('Kloning + profil', jalan, true);
+  const btnPra = T.btn('Pra-terbang (analisis dulu)', pra, false);
   let berkas = [];
   let laporan = null;
+  let timeoutMs = 20000; // dipakai ambilAset() yang juga dipanggil pra-terbang
 
   function relay() {
     const v = inRelay.value.trim() || (localStorage.getItem(RELAY_KEY) || '');
@@ -86,7 +152,7 @@ export function render(root) {
       })();
       const res = await Promise.race([
         kerja,
-        new Promise((_, tolak) => setTimeout(() => tolak(Object.assign(new Error('timeout'), { nama: 'timeout' })), 14000)),
+        new Promise((_, tolak) => setTimeout(() => tolak(Object.assign(new Error('timeout'), { nama: 'timeout' })), timeoutMs)),
       ]).catch((e) => { c.abort(); throw e; });
       const buf = res.buf;
       const info = res.res.headers.get('X-Relay-Info') || '';
@@ -191,6 +257,44 @@ export function render(root) {
 
   /* ---------------- kloning ---------------- */
 
+  async function pra() {
+    const url = inUrl.value.trim();
+    if (!/^https?:\/\//i.test(url)) { T.notice(box, T.esc('URL harus diawali https://'), 'error'); return; }
+    if (!relay()) { T.notice(box, T.esc('Isi relay dulu.'), 'error'); return; }
+    timeoutMs = Math.max(2000, Math.min(120000, Number(inTimeout.value) || 20000));
+    btnPra.disabled = true;
+    T.hide(box);
+    try {
+      status.textContent = 'Mengambil HTML untuk pra-terbang (1 permintaan)…';
+      const r = await ambilAset(url);
+      if (!r.ok) { T.notice(box, T.esc('Gagal ambil HTML: ' + (r.pesan || ('HTTP ' + r.status))), 'error'); status.textContent = ''; return; }
+      const html = new TextDecoder().decode(r.buf);
+      const a = praTerbang(html, url);
+      T.show(box, '');
+      box.appendChild(T.calcResult({
+        big: a.skor + '%',
+        label: 'Perkiraan hasil kloning SEBELUM dijalankan',
+        rows: [
+          ['Aset ditemukan', String(a.aset.length)],
+          ['Rincian', Object.entries(a.hitung).map(([k, v]) => k + ' ' + v).join(' · ') || '-'],
+          ['Jenis situs', a.isSpa ? 'SPA (konten dirakit JS)' : 'HTML jadi (server-render)'],
+          ['Gerbang login', a.adaLogin ? 'ada' : 'tidak terlihat'],
+          ['Perkiraan waktu', a.perkiraanDetik + ' detik (paralel 6)'],
+          ['Teks di HTML awal', a.teks + ' karakter'],
+        ],
+        explain: a.alasan.length ? a.alasan.join(' ') : 'Tidak ada penghalang berarti: HTML-nya sudah jadi, asetnya normal.',
+        note: 'Angka ini dihitung dari satu permintaan HTML saja, bukan tebakan. Kalau di bawah 70%, hasilnya akan terasa kurang — itu jujur, bukan gagal.',
+      }));
+      box.appendChild(T.el('<p class="hint" style="margin-top:10px;line-height:1.6">Lanjut kloning kalau angkanya masuk akal. Tombol di bawah memakai HTML yang sama, jadi tidak menunggu dua kali.</p>'));
+      status.textContent = 'Pra-terbang selesai. ' + (a.skor >= 80 ? 'Situs ini cocok dikloning.' : 'Hasil akan sebagian — pertimbangkan itu sebelum menunggu.');
+    } catch (e) {
+      T.notice(box, T.esc('Gagal: ' + ((e && e.message) || 'tidak diketahui')), 'error');
+      status.textContent = '';
+    } finally {
+      btnPra.disabled = false;
+    }
+  }
+
   async function jalan() {
     const url = inUrl.value.trim();
     if (!/^https?:\/\//i.test(url)) { T.notice(box, T.esc('URL harus diawali https://'), 'error'); return; }
@@ -200,7 +304,12 @@ export function render(root) {
     btn.disabled = true;
     berkas = [];
     T.hide(box);
-    const batasAset = Math.max(5, Math.min(200, Number(inBatas.value) || 60));
+    /* 0 = tanpa batas. 5000 jadi plafon keselamatan supaya HP tidak mati,
+       bukan penghalang kerja. */
+    const nBatas = Number(inBatas.value);
+    const batasAset = nBatas > 0 ? Math.min(5000, nBatas) : 5000;
+    const paralel = Math.max(1, Math.min(16, Number(inParalel.value) || 6));
+    timeoutMs = Math.max(2000, Math.min(120000, Number(inTimeout.value) || 20000));
     const gagal = [];
     try {
       status.textContent = 'Mengambil dokumen utama…';
@@ -219,6 +328,7 @@ export function render(root) {
       const daftar = [];      // semua yang dikenali (untuk laporan)
       const antre = [];       // yang masih perlu diunduh
       const sudah = new Set();// yang SUDAH diambil — kunci anti-antrean-menggandakan
+      const sudahRetry = new Set();
 
       const tambah = (abs, jenis) => {
         if (!abs || LEWATI.test(abs)) return;
@@ -262,7 +372,12 @@ export function render(root) {
           sudah.add(a.url);
           totalDiambil++;
           status.textContent = 'Mengunduh ' + (++selesai) + '/' + Math.min(antre.length + selesai, daftar.length) + ': ' + a.nama.split('/').pop();
-          const r = await ambilAset(a.url);
+          let r = await ambilAset(a.url);
+          if (!r.ok && (r.status === 0 || r.status >= 500) && !sudahRetry.has(a.url)) {
+            sudahRetry.add(a.url);
+            status.textContent = 'Ulang: ' + a.nama.split('/').pop();
+            r = await ambilAset(a.url + (a.url.includes('?') ? '&' : '?') + '_r=' + Date.now());
+          }
           if (!r.ok) { gagal.push({ url: a.url, alasan: r.pesan || ('HTTP ' + r.status) }); continue; }
           isiAset.push({ ...a, buf: r.buf, ctype: r.ctype });
           if (a.jenis === 'css' && cek.css) {
@@ -284,7 +399,7 @@ export function render(root) {
           }
         }
       };
-      await Promise.all(Array.from({ length: PARALEL }, kerja));
+      await Promise.all(Array.from({ length: paralel }, kerja));
 
       /* ---- tulis ulang URL di HTML ---- */
       const gantiPeta = (nilai) => {
@@ -350,7 +465,7 @@ export function render(root) {
       box.appendChild(grid);
 
       box.appendChild(T.el('<p class="hint" style="margin-top:10px;line-height:1.6">Aset: ' + isiAset.length + ' berhasil, ' + gagal.length + ' gagal'
-        + (daftar.length > batasAset ? ' (dibatasi ' + batasAset + ' dari ' + daftar.length + ' yang ditemukan)' : '') + '.'));
+        + (nBatas > 0 && daftar.length > batasAset ? ' (dibatasi ' + batasAset + ' dari ' + daftar.length + ' yang ditemukan)' : ' (tanpa batas)') + '.'));
 
       if (gagal.length) {
         const g = T.el('<details style="margin-top:8px"><summary style="cursor:pointer;font-size:12.5px;font-weight:650">Aset gagal (' + gagal.length + ')</summary></details>');
@@ -385,10 +500,12 @@ export function render(root) {
   inRelay.value = r;
   inUrl.addEventListener('keydown', (e) => { if (e.key === 'Enter') jalan(); });
 
-  root.appendChild(T.row(btn));
+  root.appendChild(T.row(btnPra, btn));
   root.appendChild(status);
   root.appendChild(T.field('URL situs', inUrl, 'Harus https:// dan boleh diakses publik.'));
-  root.appendChild(T.field('Batas aset', inBatas, 'Makin banyak makin lama. Situs berat (nextjs/wordpress) punya 200+ aset.'));
+  root.appendChild(T.field('Batas aset', inBatas, '0 = tanpa batas (semua aset). Plafon keselamatan 5000.'));
+  root.appendChild(T.field('Paralel', inParalel, '1-16. Makin tinggi makin cepat, tapi bisa kena rate limit relay.'));
+  root.appendChild(T.field('Timeout per berkas (ms)', inTimeout, 'Naikkan kalau relay/situs lambat. Berkas besar butuh waktu.'));
   root.appendChild(T.field('Relay', inRelay, 'Worker milikmu. Wajib: tanpa ini semua aset diblokir CORS.'));
   root.appendChild(wadahCek);
   root.appendChild(box);
