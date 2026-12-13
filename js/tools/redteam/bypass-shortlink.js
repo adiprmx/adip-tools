@@ -1,6 +1,6 @@
 import { h as T } from '../../core.js';
 import { laporanMarkdown, unduh } from '../../osint-net.js';
-import { kenali, KELAS_INFO, JUMLAH as JUMLAH_SHORTLINK } from '../../shortlink-situs.js';
+import { kenali, KELAS_INFO, JUMLAH as JUMLAH_SHORTLINK, populerInfo } from '../../shortlink-situs.js';
 
 /* ============================================================
    bypass-shortlink — bongkar tautan pendek berlapis.
@@ -455,6 +455,24 @@ export function render(root) {
   inRelay.value = r;
   inUrl.addEventListener('keydown', (e) => { if (e.key === 'Enter') jalan(); });
 
+  /* Jalur cepat: daftar yang paling sering ditemui, lengkap kelasnya.
+     Klik satu -> terisi ke kotak URL (tinggal tempel kode di belakangnya). */
+  const populerEl = T.el('<div style="margin:6px 0 2px"></div>');
+  const daftarPop = populerInfo();
+  populerEl.innerHTML = '<div class="hint" style="margin-bottom:6px">Populer (' + daftarPop.length + ') — klik untuk mengisi:</div>'
+    + '<div style="display:flex;flex-wrap:wrap;gap:6px">'
+    + daftarPop.map((p, i) => '<button type="button" data-i="' + i + '" class="btn" style="font-size:11.5px;padding:5px 9px">' + T.esc(p.kelas) + ' · ' + T.esc(p.domain) + '</button>').join('')
+    + '</div>';
+  populerEl.querySelectorAll('button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const p = daftarPop[Number(b.dataset.i)];
+      inUrl.value = 'https://' + p.domain + '/';
+      inUrl.focus();
+      status.textContent = 'Terisi https://' + p.domain + '/ — tempel kode tautannya, lalu Bongkar.';
+    });
+  });
+
+  root.appendChild(populerEl);
   root.appendChild(T.row(btn, btnMassal));
   root.appendChild(T.field('Massal', taMassal, 'Diproses dua sekaligus, maksimal 40 tautan sekali jalan.'));
   root.appendChild(status);

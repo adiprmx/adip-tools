@@ -255,3 +255,24 @@ export function kenali(host) {
 }
 
 export const JUMLAH = Object.keys(SHORTLINK).length;
+
+
+/* ============================================================
+   POPULER — urutan prioritas. Ini yang paling sering ditemui
+   di dunia nyata (medsos, marketplace, publisher Indonesia).
+   Dipakai tool untuk menampilkan jalur cepat dan urutan uji.
+   ============================================================ */
+export const POPULER = [
+  'bit.ly', 't.co', 'tinyurl.com', 'youtu.be', 's.id', 'bicolink.com',
+  'rebrand.ly', 'cutt.ly', 'linktr.ee', 'lynk.id', 't.ly', 'is.gd',
+  'v.gd', 'clck.ru', 'da.gd', 'shrinkme.io', 'ouo.io', 'adf.ly',
+  'exe.io', 'sfile.co', 'linkvertise.com', 'sub2unlock.com',
+  'trib.al', 'idntimes.link', 'amzn.to', 'wa.me', 't.me', 'discord.gg',
+];
+
+export function populerInfo() {
+  return POPULER.map((d) => {
+    const k = kenali(d);
+    return k ? k : { domain: d, kelas: '?', nama: d, catatan: 'belum didata' };
+  });
+}
