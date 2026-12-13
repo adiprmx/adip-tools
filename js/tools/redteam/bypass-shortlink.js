@@ -1,5 +1,6 @@
 import { h as T } from '../../core.js';
 import { laporanMarkdown, unduh } from '../../osint-net.js';
+import { kenali, KELAS_INFO, JUMLAH as JUMLAH_SHORTLINK } from '../../shortlink-situs.js';
 
 /* ============================================================
    bypass-shortlink — bongkar tautan pendek berlapis.
@@ -174,6 +175,8 @@ export function render(root) {
 
     btn.disabled = true;
     T.hide(box);
+    const host = (() => { try { return new URL(awal).hostname; } catch (e) { return ''; } })();
+    const info = kenali(host);
     const hop = [];
     let kini = awal;
     let selesai = false;
@@ -245,6 +248,8 @@ export function render(root) {
           ['Akhir', akhir.slice(0, 70)],
           ['Jumlah lapisan', String(hop.filter((x) => x.ke && x.ke !== x.dari).length)],
           ['Metode terakhir', hop.length ? (hop[hop.length - 1].cara || '-') : '-'],
+          ['Dikenali', info ? (info.nama + ' · kelas ' + info.kelas) : 'domain tidak ada di basis data'],
+          ['Peluang', info ? (KELAS_INFO[info.kelas].peluang + ' — ' + KELAS_INFO[info.kelas].cara) : '-'],
         ],
         explain: asli ? 'Rantai dibuka berlapis: redirect HTTP dulu, lalu meta/script/dekoder kalau halaman memakai JS.' : 'Halaman mungkin butuh JS penuh, timer, atau captcha. Itu batas nyata tool di browser.',
         note: 'Kalau berhenti di halaman dengan hitungan detik atau captcha, buka manual dan tempel URL tujuannya ke sini lagi untuk lanjut membongkar.',
@@ -280,5 +285,5 @@ export function render(root) {
   root.appendChild(T.field('Tautan pendek', inUrl, 'Tempel apa adanya, termasuk https://.'));
   root.appendChild(T.field('Relay', inRelay, 'Worker sendiri. Aktifkan CLONE_ALL=1 supaya bisa mengikuti redirect ke domain mana pun.'));
   root.appendChild(box);
-  root.appendChild(T.el('<p class="hint" style="margin-top:14px;line-height:1.6">Urutan teknik: redirect HTTP → meta refresh → script location → ysmm adf.ly → form /go/ → JSON/data-attr → base64 ?s=. Yang gagal tetap dicatat sebagai lapisan yang dilewati.</p>'));
+  root.appendChild(T.el('<p class="hint" style="margin-top:14px;line-height:1.6">Basis data: ' + JUMLAH_SHORTLINK + ' domain (global, Indonesia, keluarga, wrapper). Urutan teknik: redirect HTTP → meta refresh → script location → ysmm adf.ly → form /go/ → JSON/data-attr → base64 ?s=. Yang gagal tetap dicatat sebagai lapisan yang dilewati.</p>'));
 }
