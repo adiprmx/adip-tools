@@ -91,12 +91,13 @@ const HEADER_PENTING = [
   'x-wix-request-id', 'x-sucuri-id', 'x-cache', 'content-language',
 ];
 
-function infoHeader(res) {
+function infoHeader(res, rantai) {
   const o = {};
   for (const k of HEADER_PENTING) {
     const v = res.headers.get(k);
     if (v) o[k] = v.slice(0, 120);
   }
+  if (Array.isArray(rantai) && rantai.length) o.rantai = rantai.slice(0, 12);
   try { return encodeURIComponent(JSON.stringify(o)); } catch (e) { return ''; }
 }
 
@@ -135,6 +136,7 @@ export default {
     const timer = setTimeout(() => ctrl.abort(), BATAS_MS);
 
     let kini = target;
+    const rantai = [target];
     try {
       for (let lompat = 0; lompat <= MAKS_LOMPAT; lompat++) {
         const r = await fetch(kini, {
@@ -152,7 +154,8 @@ export default {
           const lokasi = r.headers.get('Location');
           if (!lokasi) break;
           const berikut = new URL(lokasi, kini).toString();
-          if (!boleh(berikut)) return tolak('Redirect keluar dari daftar izin: ' + berikut, 403);
+          if (!izinSemua && !boleh(berikut)) return tolak('Redirect keluar dari daftar izin: ' + berikut, 403);
+          rantai.push(berikut);
           kini = berikut;
           continue;
         }
@@ -169,7 +172,7 @@ export default {
           headers: {
             ...CORS,
             'Content-Type': r.headers.get('Content-Type') || 'text/plain; charset=utf-8',
-            'X-Relay-Info': infoHeader(r),
+            'X-Relay-Info': infoHeader(r, rantai),
             'X-Relay-Tujuan': kini,
             'Cache-Control': 'no-store',
           },

@@ -1120,6 +1120,7 @@ export const manifest = [
   {"id":"ubah-ukuran-halaman-pdf","name":"Ubah Ukuran Halaman PDF","cat":"produktivitas","icon":"📐","file":"tools/produktivitas/ubah-ukuran-halaman-pdf.js","since":"6.17.0","online":true},
   {"id":"wishlist","name":"Wishlist","cat":"produktivitas","icon":"🎁","file":"tools/produktivitas/wishlist.js"},
   {"id":"word-ke-html","name":"Word ↔ HTML","cat":"produktivitas","icon":"🌐","file":"tools/produktivitas/word-ke-html.js","since":"6.17.0","online":true},
+  {"id":"bypass-shortlink","name":"Bongkar Shortlink","cat":"redteam","icon":"🔓","file":"tools/redteam/bypass-shortlink.js","since":"6.23.0","online":true},
   {"id":"elf-triage","name":"ELF/PE Triage","cat":"redteam","icon":"⚙️","file":"tools/redteam/elf-triage.js","since":"6.23.0"},
   {"id":"favicon-probe","name":"Favicon Probe","cat":"redteam","icon":"🎯","file":"tools/redteam/favicon-probe.js","since":"6.23.0","online":true},
   {"id":"gh-actions-audit","name":"Audit GitHub Actions","cat":"redteam","icon":"🔧","file":"tools/redteam/gh-actions-audit.js","since":"6.23.0"},

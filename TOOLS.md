@@ -1,6 +1,6 @@
 # Daftar Tools Adip Tools
 
-> 1303 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
+> 1304 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
 
 ## Ringkasan kategori
 
@@ -27,10 +27,10 @@
 | Kreator | 18 |
 | Otomotif | 16 |
 | Rumah | 15 |
+| Red Team | 10 |
 | Masak | 9 |
-| Red Team | 9 |
 | Travel | 9 |
-| **Total** | **1303** |
+| **Total** | **1304** |
 
 ## Data Langsung (140)
 
@@ -1371,6 +1371,19 @@
 14. **Ukuran Panel Surya** — Berapa panel surya yang kamu butuhkan dari tagihan listrik bulananmu.
 15. **Volume Air Hujan** — Berapa liter air hujan yang bisa ditampung dari atap rumahmu, dan cukup untuk berapa orang.
 
+## Red Team (10)
+
+1. **Bongkar Shortlink** — Buka tautan pendek berlapis: redirect, meta, script, base64, ysmm — dengan rantai hop.
+2. **ELF/PE Triage** — Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.
+3. **Favicon Probe** — Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.
+4. **Audit GitHub Actions** — Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.
+5. **PII Scanner** — Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.
+6. **ReDoS Finder** — Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
+7. **SAML XSW Kit** — Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
+8. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
+9. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
+10. **Web Cloner** — Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
+
 ## Masak (9)
 
 1. **Kalkulator Jumlah Makanan Pesta** — Perkirakan beras, lauk, sayur, camilan, dan minuman untuk acara sesuai jumlah tamu.
@@ -1382,18 +1395,6 @@
 7. **Pengganti Bahan Masakan** — Cari pengganti bahan masakan yang habis di dapur, lengkap dengan takarannya.
 8. **Timer Seduh Kopi/Teh** — Timer seduh per tahap: V60, french press, tubruk, sampai teh.
 9. **Waktu Masak Daging** — Perkiraan waktu panggang atau rebus dari jenis dan berat daging.
-
-## Red Team (9)
-
-1. **ELF/PE Triage** — Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.
-2. **Favicon Probe** — Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.
-3. **Audit GitHub Actions** — Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.
-4. **PII Scanner** — Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.
-5. **ReDoS Finder** — Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
-6. **SAML XSW Kit** — Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
-7. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
-8. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
-9. **Web Cloner** — Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
 
 ## Travel (9)
 
