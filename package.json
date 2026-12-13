@@ -12,7 +12,8 @@
     "dev": "vite",
     "preview": "vite preview",
     "sync-manifest": "node scripts/sync-manifest.js",
-    "check:osint": "node scripts/cek-situs-osint.mjs"
+    "check:osint": "node scripts/cek-situs-osint.mjs",
+    "uji:shortlink": "node scripts/uji-shortlink.mjs"
   },
   "version": "6.23.0"
 }
