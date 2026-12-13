@@ -109,6 +109,34 @@ export function praTerbang(html, url) {
   };
 }
 
+
+/* Bikin satu dokumen mandiri: semua aset jadi data URI. Dipakai mode
+   satu file dan pratinjau — supaya pratinjau benar-benar hasil klon,
+   bukan halaman asli yang dimuat ulang dari internet. */
+export function inlineSemua(html, isiAset) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const uri = (buf, ctype) => {
+    let s = '';
+    for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
+    return 'data:' + (ctype || 'application/octet-stream') + ';base64,' + btoa(s);
+  };
+  isiAset.forEach((a) => {
+    if (a.jenis !== 'css') return;
+    let css = new TextDecoder().decode(a.buf);
+    isiAset.forEach((b) => { if (b.jenis !== 'css') css = css.split(b.nama).join(uri(b.buf, b.ctype)); });
+    const style = doc.createElement('style');
+    style.textContent = css;
+    const lama = doc.querySelector('link[href="' + a.nama + '"]');
+    if (lama) lama.replaceWith(style); else doc.head.appendChild(style);
+  });
+  doc.querySelectorAll('[src],[href]').forEach((el) => {
+    const v = el.getAttribute('src') || el.getAttribute('href') || '';
+    const d = isiAset.find((x) => x.nama === v);
+    if (d) el.setAttribute(el.hasAttribute('src') ? 'src' : 'href', uri(d.buf, d.ctype));
+  });
+  return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+}
+
 export function render(root) {
   const inUrl = T.input('url', 'https://contoh.com');
   const inRelay = T.input('url', 'https://osint-relay.nama.workers.dev');
@@ -413,28 +441,9 @@ export function render(root) {
       let htmlKeluar = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
 
       /* ---- mode satu file ---- */
+      const htmlMandiri = inlineSemua(htmlKeluar, isiAset);
       if (cek.single) {
-        const dataUri = (buf, ctype) => {
-          let s = '';
-          for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000));
-          return 'data:' + (ctype || 'application/octet-stream') + ';base64,' + btoa(s);
-        };
-        isiAset.forEach((a) => {
-          if (a.jenis === 'css') {
-            let css = new TextDecoder().decode(a.buf);
-            isiAset.forEach((b) => { if (b.jenis !== 'css') css = css.split(b.nama).join(dataUri(b.buf, b.ctype)); });
-            const style = doc.createElement('style');
-            style.textContent = css;
-            const lama = doc.querySelector('link[href="' + a.nama + '"]');
-            if (lama) lama.replaceWith(style); else doc.head.appendChild(style);
-          }
-        });
-        doc.querySelectorAll('[src],[href]').forEach((el) => {
-          const v = el.getAttribute('src') || el.getAttribute('href') || '';
-          const d = isiAset.find((x) => x.nama === v);
-          if (d) el.setAttribute(el.hasAttribute('src') ? 'src' : 'href', dataUri(d.buf, d.ctype));
-        });
-        htmlKeluar = '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+        htmlKeluar = htmlMandiri;
         berkas = [{ name: 'index.html', data: htmlKeluar }];
       } else {
         berkas = [{ name: 'index.html', data: htmlKeluar }];
@@ -475,6 +484,25 @@ export function render(root) {
         box.appendChild(g);
       }
 
+      const wadahPreview = T.el('<div style="margin-top:12px"></div>');
+      const btnPreview = T.btn('Pratinjau hasil klon', () => {
+        if (wadahPreview.querySelector('iframe')) { wadahPreview.innerHTML = ''; return; }
+        const f = document.createElement('iframe');
+        f.setAttribute('sandbox', 'allow-scripts allow-popups');
+        f.setAttribute('referrerpolicy', 'no-referrer');
+        f.style.cssText = 'width:100%;height:420px;border:1px solid var(--line);border-radius:12px;background:#fff';
+        f.srcdoc = htmlMandiri;
+        wadahPreview.appendChild(T.el('<div class="hint" style="margin-bottom:6px">Pratinjau dari data lokal (data URI) — bukan memuat ulang situs asli. Interaksi bergantung JS yang tersalin.</div>'));
+        wadahPreview.appendChild(f);
+        wadahPreview.appendChild(T.row(
+          T.el('<a class="btn" href="' + T.esc(url) + '" target="_blank" rel="noopener">Buka asli ↗</a>'),
+          T.btn('Tutup pratinjau', () => { wadahPreview.innerHTML = ''; }),
+        ));
+      }, true);
+      box.appendChild(T.row(btnPreview,
+        T.el('<a class="btn" href="' + T.esc(url) + '" target="_blank" rel="noopener">Buka situs asli ↗</a>'),
+      ));
+      box.appendChild(wadahPreview);
       box.appendChild(T.row(
         T.zipBtn('kloning-' + new URL(url).hostname + '.zip', () => berkas, 'Unduh ZIP'),
         T.btn('JSON profil', () => {
