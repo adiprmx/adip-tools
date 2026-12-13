@@ -181,6 +181,17 @@ async function bongkar(url) {
   }
 }
 
+
+/* Contoh tautan NYATA (publik, dari README repo) — supaya uji tidak cuma
+   mengandalkan API pembuatan yang sering diblokir Cloudflare.
+   Diperbarui 13 Des 2026 dari GitHub code search. */
+const UJI_NYATA = [
+  ['bit.ly', 'http://bit.ly/2b8AxhF'],
+  ['bit.ly', 'http://bit.ly/2cmqAPy'],
+  ['s.id', 'https://s.id/vftesseract'],
+  ['s.id', 'https://s.id/cermindiskusi'],
+];
+
 async function main() {
   console.log('Menguji pembongkaran shortlink, target = ' + TARGET + '\n');
   const hasil = [];
@@ -193,6 +204,13 @@ async function main() {
     console.log((b.ok ? 'LULUS' : 'GAGAL') + ' [' + b.cara + '] ' + tautan + ' -> ' + b.hasil);
     hasil.push({ nama: l.nama, status: b.ok ? 'LULUS' : 'GAGAL', cara: b.cara, tautan, hasil: b.hasil });
   }
+  console.log('\n-- contoh tautan nyata --');
+  for (const [nama, u] of UJI_NYATA) {
+    const b = await bongkar(u);
+    console.log(nama.padEnd(14) + (b.ok ? 'LULUS' : 'GAGAL') + ' [' + b.cara + '] ' + u + ' -> ' + String(b.hasil).slice(0, 60));
+    hasil.push({ nama: nama + ' (nyata)', status: b.ok ? 'LULUS' : 'GAGAL', cara: b.cara, tautan: u, hasil: b.hasil });
+  }
+
   const lulus = hasil.filter((h) => h.status === 'LULUS').length;
   const gagal = hasil.filter((h) => h.status === 'GAGAL').length;
   const skip = hasil.filter((h) => h.status === 'SKIP').length;
