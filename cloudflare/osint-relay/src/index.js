@@ -134,7 +134,12 @@ export default {
        tapi menerima UA lain (Cloudflare challenge). */
     const q = new URL(request.url).searchParams;
     const uaParam = q.get('ua');
-    const envUa = { ...(env || {}), _ua: uaParam != null && uaParam !== '' ? Math.abs(Number(uaParam)) : null };
+    const cookieParam = q.get('cookie');
+    const envUa = {
+      ...(env || {}),
+      _ua: uaParam != null && uaParam !== '' ? Math.abs(Number(uaParam)) : null,
+      _cookie: cookieParam ? decodeURIComponent(cookieParam).slice(0, 2000) : null,
+    };
     env = envUa;
     const izinSemua = env && String(env.CLONE_ALL || '') === '1';
     const batasByte = Math.min(BATAS_MAKS, Math.max(1024, Number((env && env.MAX_BYTES) || 0) || BATAS_BAWAAN));
@@ -160,6 +165,7 @@ export default {
             Accept: '*/*',
             'Accept-Language': 'id,en;q=0.8',
             ...(isPost ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}),
+            ...((env && env._cookie) ? { Cookie: env._cookie } : {}),
           },
         });
 

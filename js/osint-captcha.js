@@ -12,6 +12,9 @@ export const PENYEDIA = [
   ['capsolver', 'CapSolver', 'https://api.capsolver.com'],
   ['yescaptcha', 'YesCaptcha', 'https://api.yescaptcha.com'],
   ['2captcha', '2Captcha', 'https://2captcha.com'],
+  ['nopecha', 'NopeCHA (gratis, tanpa key)', 'https://api.nopecha.com'],
+  ['flaresolverr', 'FlareSolverr (host sendiri)', ''],
+  ['manual', 'Manual (cookie dari browser)', ''],
 ];
 
 const TIPE = {
@@ -80,6 +83,45 @@ const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Minta token. Mengembalikan { ok, token, pesan, detik }. */
 export async function mintaToken({ penyedia, kunci, jenis, halaman, sitekey, aksi, relay, batasDetik = 120 }) {
   const tipe = TIPE[jenis] || TIPE.turnstile;
+
+  /* NopeCHA: bisa tanpa key (kuota IP, sering 429). Kalau ada key, dipakai. */
+  if (penyedia === 'nopecha') {
+    const tipeNope = { turnstile: 'turnstile', recaptcha2: 'recaptcha2', recaptcha3: 'recaptcha3', hcaptcha: 'hcaptcha' }[jenis] || 'turnstile';
+    const badan = { type: tipeNope, sitekey, url: halaman, ...(kunci ? { key: kunci } : {}) };
+    const kirim = await kirimJson('https://api.nopecha.com/token', badan);
+    const d = kirim.data || {};
+    if (d.error) return { ok: false, pesan: d.message || ('error ' + d.error) + (d.error === 11 ? ' — kuota IP habis, coba nanti atau pakai key gratis' : '') };
+    const id = d.data;
+    if (!id) return { ok: false, pesan: 'tanpa id tugas' };
+    for (let i = 0; i < Math.ceil(batasDetik / 3); i++) {
+      await tidur(3000);
+      const cek = await kirimJson('https://api.nopecha.com/token', { id, ...(kunci ? { key: kunci } : {}) });
+      const r = cek.data || {};
+      if (r.data && typeof r.data === 'string') return { ok: true, token: r.data, detik: (i + 1) * 3 };
+      if (r.error && r.error !== 14) return { ok: false, pesan: r.message || ('error ' + r.error) };
+    }
+    return { ok: false, pesan: 'token tidak keluar dalam ' + batasDetik + ' detik' };
+  }
+
+  /* FlareSolverr: server sendiri (Docker/PC). Dia membuka halaman dan
+     mengembalikan HTML final + cookie. Token diambil dari HTML itu. */
+  if (penyedia === 'flaresolverr') {
+    const dasar = (kunci || '').trim().replace(/\/+$/, '');
+    if (!dasar) return { ok: false, pesan: 'isi URL FlareSolverr (mis. http://192.168.1.10:8191)' };
+    const kirim = await kirimJson(dasar + '/v1', { cmd: 'request.get', url: halaman, maxTimeout: 60000 });
+    const sol = kirim.data && kirim.data.solution;
+    if (!sol) return { ok: false, pesan: (kirim.data && kirim.data.message) || kirim.pesan || 'FlareSolverr tidak menjawab' };
+    const teks = sol.response || '';
+    const m = /name=["'](?:cf-turnstile-response|g-recaptcha-response|h-captcha-response)["'][^>]*value=["']([^"']{10,})["']/i.exec(teks);
+    const cookies = (sol.cookies || []).map((c) => c.name + '=' + c.value).join('; ');
+    if (m) return { ok: true, token: m[1], detik: 0, cookies };
+    return { ok: true, token: '', detik: 0, cookies, html: teks, catatan: 'cookie diterima, token tidak terlihat di HTML' };
+  }
+
+  if (penyedia === 'manual') {
+    return { ok: false, pesan: 'mode manual: buka halaman di browser, selesaikan captcha, lalu tempel cookie (cf_clearance) atau URL akhirnya' };
+  }
+
   if (penyedia === '2captcha') {
     const kirim = await lewatRelay(relay, 'https://2captcha.com/in.php', {
       key: kunci, method: 'turnstile', sitekey, pageurl: halaman, json: 1,

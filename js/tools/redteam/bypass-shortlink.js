@@ -140,7 +140,8 @@ export function render(root) {
   const inUrl = T.input('url', 'https://s.id/xxxxx atau tautan pendek lain');
   const inRelay = T.input('url', 'https://osint-relay.nama.workers.dev');
   const inSolver = T.select([['', 'tanpa solver']].concat(PENYEDIA_CAPTCHA.map((p) => [p[0], p[1] + ' (solver)'])), '');
-  const inKunciSolver = T.input('password', 'API key solver (opsional — untuk halaman ber-captcha)');
+  const inKunciSolver = T.input('password', 'API key / URL FlareSolverr (opsional)');
+  const inCookie = T.input('text', 'cookie cf_clearance=... (opsional, dari browser sendiri)');
   const status = T.el('<div class="hint" style="margin:6px 0 0;white-space:pre-line" aria-live="polite"></div>');
   const box = T.out();
   const btn = T.btn('Bongkar', jalan, true);
@@ -158,10 +159,11 @@ export function render(root) {
     if (!r) return { ok: false, pesan: 'relay kosong' };
     const ua = opsi && Number.isFinite(opsi.ua) ? '&ua=' + opsi.ua : '';
     const post = opsi && opsi.post ? '&method=POST&body=' + encodeURIComponent(opsi.post) : '';
+    const ck = inCookie.value.trim() ? '&cookie=' + encodeURIComponent(inCookie.value.trim()) : '';
     const c = new AbortController();
     const t = setTimeout(() => c.abort(), 20000);
     try {
-      const res = await fetch(r + '?url=' + encodeURIComponent(url) + ua + post, { signal: c.signal });
+      const res = await fetch(r + '?url=' + encodeURIComponent(url) + ua + post + ck, { signal: c.signal });
       const teks = await res.text();
       const info = res.headers.get('X-Relay-Info') || '';
       let hdr = null;
@@ -522,7 +524,8 @@ export function render(root) {
   root.appendChild(status);
   root.appendChild(T.field('Tautan pendek', inUrl, 'Tempel apa adanya, termasuk https://.'));
   root.appendChild(T.field('Solver captcha', inSolver, 'Opsional. Kalau halaman memakai Turnstile/reCAPTCHA, token diminta otomatis lalu ikut dikirim.'));
-  root.appendChild(T.field('API key solver', inKunciSolver, 'Hanya dipakai di sesi ini, tidak disimpan.'));
+  root.appendChild(T.field('API key / URL solver', inKunciSolver, 'CapSolver/YesCaptcha/2captcha: API key. FlareSolverr: URL servernya. NopeCHA: kosongkan (gratis, kuota IP).'));
+  root.appendChild(T.field('Cookie manual', inCookie, 'Kalau lu sudah menyelesaikan captcha di browser, tempel cookie cf_clearance di sini — relay akan memakainya.'));
   root.appendChild(T.field('Relay', inRelay, 'Worker sendiri. Aktifkan CLONE_ALL=1 supaya bisa mengikuti redirect ke domain mana pun.'));
   root.appendChild(box);
   root.appendChild(T.el('<p class="hint" style="margin-top:14px;line-height:1.6">Basis data: ' + JUMLAH_SHORTLINK + ' domain (global, Indonesia, keluarga, wrapper). Urutan teknik: redirect HTTP → meta refresh → script location → ysmm adf.ly → form /go/ → JSON/data-attr → base64 ?s=. Yang gagal tetap dicatat sebagai lapisan yang dilewati.</p>'));
