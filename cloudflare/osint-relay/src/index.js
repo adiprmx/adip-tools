@@ -48,6 +48,7 @@ const HOST_IZIN = new Set([
   'soundcloud.com',
   'replit.com',
   'genius.com',
+  'r.jina.ai',
 ]);
 
 /* UA asli, bergilir per permintaan. Situs menolak UA yang selalu sama. */
@@ -127,6 +128,12 @@ export default {
 
     const target = new URL(request.url).searchParams.get('url');
     if (!target) return tolak('Parameter url wajib diisi.');
+    /* ?ua=N memilih User-Agent dari pool — dipakai saat situs menolak satu UA
+       tapi menerima UA lain (Cloudflare challenge). */
+    const q = new URL(request.url).searchParams;
+    const uaParam = q.get('ua');
+    const envUa = { ...(env || {}), _ua: uaParam != null && uaParam !== '' ? Math.abs(Number(uaParam)) : null };
+    env = envUa;
     const izinSemua = env && String(env.CLONE_ALL || '') === '1';
     const batasByte = Math.min(BATAS_MAKS, Math.max(1024, Number((env && env.MAX_BYTES) || 0) || BATAS_BAWAAN));
     if (!izinSemua && !boleh(target)) return tolak('Tujuan tidak ada di daftar izin relay ini.', 403);
@@ -144,7 +151,7 @@ export default {
           method: 'GET',
           redirect: 'manual',
           headers: {
-            'User-Agent': UA_POOL[uaIndex++ % UA_POOL.length],
+            'User-Agent': UA_POOL[((env && env._ua) || uaIndex++) % UA_POOL.length],
             Accept: '*/*',
             'Accept-Language': 'id,en;q=0.8',
           },

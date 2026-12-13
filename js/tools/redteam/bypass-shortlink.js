@@ -181,7 +181,9 @@ export function render(root) {
       for (let putaran = 0; putaran < MAKS_PUTARAN; putaran++) {
         status.textContent = 'Putaran ' + (putaran + 1) + ': ' + kini.slice(0, 60);
         const r = await ambil(kini);
-        if (!r.ok) { hop.push({ dari: kini, ke: null, cara: 'gagal', status: r.status || 0, pesan: r.pesan }); break; }
+        /* 403/503 bukan alasan menyerah: dicoba lewat render server-side dulu
+           di bawah. Baru dinyatakan gagal kalau jalur kedua juga kosong. */
+        const bolehJina = !r.ok;
 
         const rantai = (r.hdr && Array.isArray(r.hdr.rantai)) ? r.hdr.rantai : [];
         rantai.forEach((u) => {
@@ -190,11 +192,40 @@ export function render(root) {
         const sesudahRedirect = rantai.length ? rantai[rantai.length - 1] : kini;
         if (sesudahRedirect !== kini) { kini = sesudahRedirect; hop.push({ dari: kini, ke: kini, cara: 'redirect HTML', status: 200 }); }
 
-        const kandidat = dariHtml(r.teks || '', kini);
+        let html = r.teks || '';
+        let caraHop = '';
+
+        /* Jalur kedua: kalau relay dihentikan Cloudflare/403, kirim lewat
+           r.jina.ai (render server-side milik pihak lain). Dia membuka
+           halaman itu dari IP-nya sendiri dan menuliskan URL akhirnya. */
+        const kenaChallenge = bolehJina || /Just a moment|challenge-platform|cf-browser-verification/i.test(html);
+        if (kenaChallenge) {
+          status.textContent = 'Cloudflare di jalur langsung — coba render server-side…';
+          const j = await ambil('https://r.jina.ai/' + kini);
+          if (j.ok && j.teks) {
+            const mFinal = /^Final URL:\s*(\S+)/im.exec(j.teks) || /^URL Source:\s*(\S+)/im.exec(j.teks);
+            const target = mFinal ? mFinal[1].trim() : null;
+            if (target && target !== kini) {
+              hop.push({ dari: kini, ke: target, cara: 'render server-side', status: 200 });
+              kini = target;
+              caraHop = 'render server-side';
+              if (!/short|ouo|adf|linkvertise|shrink|exe\.io|tl\.|clk|sfl|mboost|bit\.ly|tinyurl|is\.gd|s\.id/i.test(target)) { selesai = true; break; }
+              continue;
+            }
+            html = j.teks;
+          } else if (!r.ok) {
+            hop.push({ dari: kini, ke: null, cara: 'gagal', status: r.status || 0, pesan: r.pesan || (j.pesan || 'jalur kedua gagal') });
+            break;
+          }
+        }
+
+        if (!r.ok && !html) { hop.push({ dari: kini, ke: null, cara: 'gagal', status: 0, pesan: r.pesan }); break; }
+
+        const kandidat = dariHtml(html, kini);
         if (!kandidat.length) { selesai = true; break; }
 
         const target = kandidat[0];
-        hop.push({ dari: kini, ke: target.url, cara: target.cara, status: 200 });
+        hop.push({ dari: kini, ke: target.url, cara: caraHop || target.cara, status: 200 });
         kini = target.url;
 
         /* kalau target sudah bukan halaman pembuka, berhenti setelah satu cek */
