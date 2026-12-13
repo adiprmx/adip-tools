@@ -1128,6 +1128,7 @@ export const manifest = [
   {"id":"saml-xsw","name":"SAML XSW Kit","cat":"redteam","icon":"🔏","file":"tools/redteam/saml-xsw.js","since":"6.23.0"},
   {"id":"similarity-hash","name":"Kemiripan Dokumen","cat":"redteam","icon":"🧬","file":"tools/redteam/similarity-hash.js","since":"6.23.0"},
   {"id":"steganalysis","name":"Steganalysis","cat":"redteam","icon":"🔬","file":"tools/redteam/steganalysis.js","since":"6.23.0"},
+  {"id":"web-cloner","name":"Web Cloner","cat":"redteam","icon":"🧬","file":"tools/redteam/web-cloner.js","since":"6.23.0","online":true},
   {"id":"cat-tembok","name":"Kalkulator Cat","cat":"rumah","icon":"🪣","file":"tools/rumah/cat-tembok.js"},
   {"id":"kalkulator-atap","name":"Kalkulator Atap","cat":"rumah","icon":"🏠","file":"tools/rumah/kalkulator-atap.js","since":"6.17.0"},
   {"id":"kalkulator-beban-balok","name":"Kalkulator Beban Balok (Beam)","cat":"rumah","icon":"🏗️","file":"tools/rumah/kalkulator-beban-balok.js","since":"6.19.0"},

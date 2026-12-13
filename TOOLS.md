@@ -1,6 +1,6 @@
 # Daftar Tools Adip Tools
 
-> 1302 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
+> 1303 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
 
 ## Ringkasan kategori
 
@@ -28,9 +28,9 @@
 | Otomotif | 16 |
 | Rumah | 15 |
 | Masak | 9 |
+| Red Team | 9 |
 | Travel | 9 |
-| Red Team | 8 |
-| **Total** | **1302** |
+| **Total** | **1303** |
 
 ## Data Langsung (140)
 
@@ -1383,6 +1383,18 @@
 8. **Timer Seduh Kopi/Teh** — Timer seduh per tahap: V60, french press, tubruk, sampai teh.
 9. **Waktu Masak Daging** — Perkiraan waktu panggang atau rebus dari jenis dan berat daging.
 
+## Red Team (9)
+
+1. **ELF/PE Triage** — Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.
+2. **Favicon Probe** — Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.
+3. **Audit GitHub Actions** — Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.
+4. **PII Scanner** — Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.
+5. **ReDoS Finder** — Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
+6. **SAML XSW Kit** — Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
+7. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
+8. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
+9. **Web Cloner** — Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
+
 ## Travel (9)
 
 1. **Anggaran Trip** — Rencana anggaran perjalanan: total, per hari, dan per orang.
@@ -1394,17 +1406,6 @@
 7. **Perencana Road Trip** — Rencanakan road trip: jarak, lama nyetir, bensin, biaya, dan saran istirahatnya.
 8. **Peta Negara yang Dikunjungi** — Tandai negara yang pernah kamu kunjungi, lihat progresmu per region dan berapa persen dunia yang sudah dijelajahi.
 9. **Visualisasi Timeline Google Maps** — Lihat ringkasan perjalananmu dari file ekspor Timeline Google Maps (Takeout): jarak, hari aktif, dan grafik per bulan.
-
-## Red Team (8)
-
-1. **ELF/PE Triage** — Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.
-2. **Favicon Probe** — Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.
-3. **Audit GitHub Actions** — Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.
-4. **PII Scanner** — Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.
-5. **ReDoS Finder** — Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
-6. **SAML XSW Kit** — Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
-7. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
-8. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
 
 ## Cara menambah tool
 

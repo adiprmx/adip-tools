@@ -1125,6 +1125,7 @@ export const manifestDetails = {
   "saml-xsw": ["Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.","saml,xsw,xml signature wrapping,sso,oauth,oidc,auth bypass,redteam"],
   "similarity-hash": ["Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.","kemiripan,simhash,shingle,jaccard,plagiarisme,klaster,dokumen,forensik"],
   "steganalysis": ["Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.","steganalysis,lsb,chi-square,rs analysis,forensik,gambar,deteksi"],
+  "web-cloner": ["Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.","clone,kloning,mirror,scrape,stack,fingerprint,framework,relay,redteam"],
   "cat-tembok": ["Kebutuhan cat dari luas ruangan.","cat,tembok,dinding,ruangan,renovasi"],
   "kalkulator-atap": ["Berapa genteng yang perlu dibeli, dari luas atap, kemiringan, dan jenis gentengnya.","atap,genteng,rumah,renovasi,kemiringan,bangunan,metal,beton"],
   "kalkulator-beban-balok": ["Reaksi tumpuan, momen paling besar, dan lendutan balok sederhana dari beban merata atau terpusat.","balok,beam,beban,momen,lendutan,defleksi,tumpuan,struktur,bentang"],

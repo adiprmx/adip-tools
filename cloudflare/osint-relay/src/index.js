@@ -72,8 +72,29 @@ const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, OPTIONS',
   'Access-Control-Allow-Headers': 'Accept',
+  'Access-Control-Expose-Headers': 'X-Relay-Info, X-Relay-Tujuan, X-Relay-Potong',
   'Access-Control-Max-Age': '86400',
 };
+
+/* Header asli server tujuan yang berguna untuk profiling stack.
+   Dikirim balik lewat X-Relay-Info (URL-encoded JSON) supaya halaman
+   bisa membacanya — header upstream tidak terlihat karena CORS. */
+const HEADER_PENTING = [
+  'server', 'x-powered-by', 'via', 'x-vercel-id', 'x-vercel-cache', 'cf-ray',
+  'x-azure-ref', 'x-amz-cf-id', 'x-fastly-request-id', 'x-github-request-id',
+  'x-nf-request-id', 'x-render-origin-server', 'x-railway-request-id',
+  'x-drupal-cache', 'x-drupal-dynamic-cache', 'x-laravel-cache', 'x-shopify-stage',
+  'x-wix-request-id', 'x-sucuri-id', 'x-cache', 'content-language',
+];
+
+function infoHeader(res) {
+  const o = {};
+  for (const k of HEADER_PENTING) {
+    const v = res.headers.get(k);
+    if (v) o[k] = v.slice(0, 120);
+  }
+  try { return encodeURIComponent(JSON.stringify(o)); } catch (e) { return ''; }
+}
 
 function tolak(pesan, kode) {
   return new Response(pesan + '\n', {
@@ -95,13 +116,15 @@ function boleh(url) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (request.method !== 'GET') return tolak('Hanya GET.', 405);
 
     const target = new URL(request.url).searchParams.get('url');
     if (!target) return tolak('Parameter url wajib diisi.');
-    if (!boleh(target)) return tolak('Tujuan tidak ada di daftar izin relay ini.', 403);
+    const izinSemua = env && String(env.CLONE_ALL || '') === '1';
+    if (!izinSemua && !boleh(target)) return tolak('Tujuan tidak ada di daftar izin relay ini.', 403);
+    if (izinSemua && !/^https:\/\//i.test(target)) return tolak('Mode kloning hanya menerima https.', 403);
 
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), BATAS_MS);
@@ -141,6 +164,7 @@ export default {
           headers: {
             ...CORS,
             'Content-Type': r.headers.get('Content-Type') || 'text/plain; charset=utf-8',
+            'X-Relay-Info': infoHeader(r),
             'X-Relay-Tujuan': kini,
             'Cache-Control': 'no-store',
           },

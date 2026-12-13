@@ -1,6 +1,6 @@
 # ADIP Tools
 
-> Kumpulan 1302 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
+> Kumpulan 1303 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
 
 ## Keamanan
 
@@ -1318,6 +1318,7 @@
 - [SAML XSW Kit](https://tools.adipmusic.my.id/#/t/saml-xsw): Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
 - [Kemiripan Dokumen](https://tools.adipmusic.my.id/#/t/similarity-hash): Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
 - [Steganalysis](https://tools.adipmusic.my.id/#/t/steganalysis): Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
+- [Web Cloner](https://tools.adipmusic.my.id/#/t/web-cloner): Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
 
 ## Rumah
 
