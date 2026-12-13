@@ -141,6 +141,8 @@ export function render(root) {
   const status = T.el('<div class="hint" style="margin:6px 0 0;white-space:pre-line" aria-live="polite"></div>');
   const box = T.out();
   const btn = T.btn('Bongkar', jalan, true);
+  const taMassal = T.ta(4, 'mode massal: tempel banyak tautan, satu per baris (maks 40)');
+  const btnMassal = T.btn('Bongkar semua', massal, false);
   let hasil = null;
 
   function relay() {
@@ -152,10 +154,11 @@ export function render(root) {
     const r = relay();
     if (!r) return { ok: false, pesan: 'relay kosong' };
     const ua = opsi && Number.isFinite(opsi.ua) ? '&ua=' + opsi.ua : '';
+    const post = opsi && opsi.post ? '&method=POST&body=' + encodeURIComponent(opsi.post) : '';
     const c = new AbortController();
     const t = setTimeout(() => c.abort(), 20000);
     try {
-      const res = await fetch(r + '?url=' + encodeURIComponent(url) + ua, { signal: c.signal });
+      const res = await fetch(r + '?url=' + encodeURIComponent(url) + ua + post, { signal: c.signal });
       const teks = await res.text();
       const info = res.headers.get('X-Relay-Info') || '';
       let hdr = null;
@@ -175,7 +178,12 @@ export function render(root) {
      yang "menyembunyikan" tujuan dalam bentuk aneh tetap terbaca. */
   function ekstrakUniversal(teks, dasar, hostDasar) {
     const kandidat = [];
-    const push = (url, cara, bonus) => {
+    const push = (urlAsal, cara, bonus) => {
+      /* Bersihkan ekor markdown/tanda baca: '](', ')', ']', ',', '.', ';'
+         Sering muncul karena URL diambil dari teks ber-markdown. */
+      let url = String(urlAsal || '');
+      if (url.includes('](')) url = url.split('](')[0];
+      url = url.replace(/[)\]\}>,.;:'"\s]+$/, '');
       if (!url || !/^https?:\/\//i.test(url)) return;
       let host = '';
       try { host = new URL(url).hostname; } catch (e) { return; }
@@ -248,6 +256,85 @@ export function render(root) {
     return hasil;
   }
 
+
+  /* Satu tautan, tanpa UI: dipakai mode massal supaya logikanya sama persis
+     dengan versi satuan (bukan jalur kedua yang beda perilaku). */
+  async function bongkarSatu(awal) {
+    let kini = awal;
+    const hop = [];
+    for (let putaran = 0; putaran < 4; putaran++) {
+      const rute = await cobaSemuaRute(kini);
+      const hostKini = (() => { try { return new URL(kini).hostname; } catch (e) { return ''; } })();
+      const kumpulan = [];
+      rute.forEach((r) => {
+        if (r.final && r.final !== kini) kumpulan.push({ url: r.final, cara: r.cara, skor: 9 });
+        if (r.teks) {
+          dariHtml(r.teks, r.final || kini).forEach((k) => kumpulan.push({ url: k.url, cara: k.cara, skor: 6 }));
+          ekstrakUniversal(r.teks, r.final || kini, hostKini).forEach((k) => kumpulan.push({ url: k.url, cara: k.cara, skor: k.skor }));
+        }
+      });
+      const peta = new Map();
+      kumpulan.forEach((k) => { if (k.url && k.url !== kini && (!peta.has(k.url) || peta.get(k.url).skor < k.skor)) peta.set(k.url, k); });
+      const kandidat = [...peta.values()].sort((a, b) => b.skor - a.skor);
+      if (!kandidat.length) break;
+
+      let target = kandidat[0];
+      if (target.post) {
+        const p = await ambil(target.url, { post: target.post });
+        if (p.ok && p.teks) {
+          const lanjut = dariHtml(p.teks, target.url).concat(ekstrakUniversal(p.teks, target.url, hostKini));
+          if (lanjut[0] && lanjut[0].url !== kini) target = { url: lanjut[0].url, cara: 'POST /go/' };
+        }
+      }
+      hop.push({ ke: target.url, cara: target.cara });
+      kini = target.url;
+      const hostTarget = (() => { try { return new URL(kini).hostname; } catch (e) { return ''; } })();
+      if (!/short|ouo|adf\.ly|linkvertise|shrink|exe\.io|mboost|bit\.ly|tinyurl|is\.gd|clck|da\.gd|v\.gd|s\.id|bicolink|gestyy|loot|gplinks|tnlink|tii\.|oii\.|sfile/i.test(hostTarget)) break;
+    }
+    return { awal, akhir: kini, hop, berubah: kini !== awal };
+  }
+
+  /* ---------------- mode massal ---------------- */
+  async function massal() {
+    const baris = taMassal.value.split(/[\s,]+/).map((x) => x.trim()).filter((x) => /^https?:\/\//i.test(x)).slice(0, 40);
+    if (!baris.length) { T.notice(box, T.esc('Tempel minimal satu URL (http/https) di kotak massal.'), 'info'); return; }
+    if (!relay()) { T.notice(box, T.esc('Isi relay dulu.'), 'error'); return; }
+    btnMassal.disabled = true;
+    T.hide(box);
+    const hasil = [];
+    let i = 0;
+    const kerja = async () => {
+      while (i < baris.length) {
+        const u = baris[i++];
+        status.textContent = 'Memproses ' + i + '/' + baris.length + ': ' + u.slice(0, 50);
+        const r = await bongkarSatu(u);
+        hasil.push(r);
+      }
+    };
+    try {
+      await Promise.all([kerja(), kerja()]);
+      T.show(box, '');
+      const lulus = hasil.filter((h) => h.berubah).length;
+      box.appendChild(T.calcResult({
+        big: lulus + '/' + hasil.length,
+        label: 'Tautan berhasil dibongkar',
+        rows: hasil.slice(0, 12).map((h) => [(h.awal.replace(/^https?:\/\//, '')).slice(0, 24), h.berubah ? '✅ ' + h.akhir.slice(0, 46) : '❌ tetap']),
+        explain: 'Dijalankan dua sekaligus supaya cepat, tapi tetap menghormati server: tiap tautan hanya 4 putaran.',
+        note: 'Hasil bisa disalin sebagai CSV. Yang gagal biasanya captcha/timer — bukan parser.',
+      }));
+      const t = T.el('<div style="margin-top:10px"></div>');
+      t.innerHTML = hasil.map((h) => '<div style="padding:5px 0;border-bottom:1px solid var(--line);font-size:11.5px;word-break:break-all">'
+        + '<span class="hint">' + T.esc(h.awal) + '</span><br>→ ' + T.esc(h.akhir) + '</div>').join('');
+      box.appendChild(t);
+      box.appendChild(T.row(T.copyBtn(() => hasil.map((h) => h.awal + ',' + h.akhir).join('\n'), 'Salin CSV')));
+      status.textContent = 'Selesai. ' + lulus + ' berhasil dari ' + hasil.length + '.';
+    } catch (e) {
+      T.notice(box, T.esc('Gagal: ' + ((e && e.message) || 'tidak diketahui')), 'error');
+    } finally {
+      btnMassal.disabled = false;
+    }
+  }
+
   async function jalan() {
     const awal = inUrl.value.trim();
     if (!/^https?:\/\//i.test(awal)) { T.notice(box, T.esc('URL harus diawali https://'), 'error'); return; }
@@ -288,7 +375,24 @@ export function render(root) {
         });
         const kandidat = [...petaK.values()].sort((a, b) => b.skor - a.skor);
         if (!kandidat.length) { selesai = true; break; }
-        const target = kandidat[0];
+        let target = kandidat[0];
+
+        /* Kalau kandidat minta POST (form /go/), jalankan POST-nya dulu. */
+        if (target.post) {
+          status.textContent = 'Mengirim POST ke form /go/…';
+          const p = await ambil(target.url, { post: target.post });
+          if (p.ok && p.teks) {
+            const lanjut = dariHtml(p.teks, target.url).concat(ekstrakUniversal(p.teks, target.url, hostKini));
+            const akhirPost = (() => {
+              const mf = /^Final URL:\s*(\S+)/im.exec(p.teks);
+              return mf ? mf[1] : null;
+            })();
+            const pilih = akhirPost ? { url: akhirPost, cara: 'POST /go/ → final' } : lanjut[0];
+            if (pilih && pilih.url && pilih.url !== kini) {
+              target = { url: pilih.url, cara: 'POST /go/', skor: 10 };
+            }
+          }
+        }
         hop.push({ dari: kini, ke: target.url, cara: target.cara, status: 200 });
         kini = target.url;
 
@@ -351,7 +455,8 @@ export function render(root) {
   inRelay.value = r;
   inUrl.addEventListener('keydown', (e) => { if (e.key === 'Enter') jalan(); });
 
-  root.appendChild(T.row(btn));
+  root.appendChild(T.row(btn, btnMassal));
+  root.appendChild(T.field('Massal', taMassal, 'Diproses dua sekaligus, maksimal 40 tautan sekali jalan.'));
   root.appendChild(status);
   root.appendChild(T.field('Tautan pendek', inUrl, 'Tempel apa adanya, termasuk https://.'));
   root.appendChild(T.field('Relay', inRelay, 'Worker sendiri. Aktifkan CLONE_ALL=1 supaya bisa mengikuti redirect ke domain mana pun.'));

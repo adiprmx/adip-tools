@@ -124,7 +124,9 @@ function boleh(url) {
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-    if (request.method !== 'GET') return tolak('Hanya GET.', 405);
+    const metode = (new URL(request.url).searchParams.get('method') || 'GET').toUpperCase();
+    if (request.method !== 'GET' && request.method !== 'POST') return tolak('Hanya GET/POST.', 405);
+    if (metode !== 'GET' && metode !== 'POST') return tolak('method harus GET atau POST.', 400);
 
     const target = new URL(request.url).searchParams.get('url');
     if (!target) return tolak('Parameter url wajib diisi.');
@@ -146,14 +148,18 @@ export default {
     const rantai = [target];
     try {
       for (let lompat = 0; lompat <= MAKS_LOMPAT; lompat++) {
+        const isPost = metode === 'POST';
+        const badan = isPost ? (new URL(request.url).searchParams.get('body') || '') : undefined;
         const r = await fetch(kini, {
           signal: ctrl.signal,
-          method: 'GET',
+          method: metode,
+          body: isPost ? badan : undefined,
           redirect: 'manual',
           headers: {
             'User-Agent': UA_POOL[((env && env._ua) || uaIndex++) % UA_POOL.length],
             Accept: '*/*',
             'Accept-Language': 'id,en;q=0.8',
+            ...(isPost ? { 'Content-Type': 'application/x-www-form-urlencoded' } : {}),
           },
         });
 
