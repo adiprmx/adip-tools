@@ -1,6 +1,6 @@
 # ADIP Tools
 
-> Kumpulan 1317 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
+> Kumpulan 1318 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
 
 ## Keamanan
 
@@ -1321,6 +1321,7 @@
 - [Favicon Probe](https://tools.adipmusic.my.id/#/t/favicon-probe): Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.
 - [File Carving](https://tools.adipmusic.my.id/#/t/file-carving): Pulihkan berkas dari gambar atau disk image: cari tanda tangan JPEG, PNG, PDF, ZIP, dan lainnya.
 - [Audit GitHub Actions](https://tools.adipmusic.my.id/#/t/gh-actions-audit): Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.
+- [IDOR Harness](https://tools.adipmusic.my.id/#/t/idor-harness): Ganti-ganti ID di URL pakai sesi sendiri: cari endpoint yang bocorkan data akun lain.
 - [JWT Cracker](https://tools.adipmusic.my.id/#/t/jwt-cracker): Tebak secret HMAC JWT pakai wordlist sendiri, langsung di HP. Kalau ketemu, token bisa dipalsukan.
 - [Login Brute](https://tools.adipmusic.my.id/#/t/login-brute): Coba daftar user/password ke form login sendiri, sadar rate-limit dan bisa berhenti saat tembus.
 - [PCAP Analyzer](https://tools.adipmusic.my.id/#/t/pcap-analyzer): Baca tangkapan jaringan di HP: DNS, SNI TLS, host HTTP, dan pasangan IP.

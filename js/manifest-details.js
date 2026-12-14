@@ -1128,6 +1128,7 @@ export const manifestDetails = {
   "favicon-probe": ["Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.","favicon,cache,visited,deteksi,privasi,fingerprint,side channel,redteam"],
   "file-carving": ["Pulihkan berkas dari gambar atau disk image: cari tanda tangan JPEG, PNG, PDF, ZIP, dan lainnya.","carving,pulihkan,forensik,disk image,jpeg,pdf,zip,sqlite,redteam"],
   "gh-actions-audit": ["Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.","github actions,ci,cd,injection,pull_request_target,secrets,supply chain,audit"],
+  "idor-harness": ["Ganti-ganti ID di URL pakai sesi sendiri: cari endpoint yang bocorkan data akun lain.","idor,bola,object,id,enumeration,akun,bocor,redteam"],
   "jwt-cracker": ["Tebak secret HMAC JWT pakai wordlist sendiri, langsung di HP. Kalau ketemu, token bisa dipalsukan.","jwt,crack,brute,hmac,secret,hs256,token,steal,bobol,redteam"],
   "login-brute": ["Coba daftar user/password ke form login sendiri, sadar rate-limit dan bisa berhenti saat tembus.","brute,login,password,rate limit,credential,attack,bobol,redteam"],
   "pcap-analyzer": ["Baca tangkapan jaringan di HP: DNS, SNI TLS, host HTTP, dan pasangan IP.","pcap,wireshark,jaringan,dns,sni,tls,http,trafik,forensik,redteam"],
