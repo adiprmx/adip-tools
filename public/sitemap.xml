@@ -1113,6 +1113,7 @@
   <url><loc>https://tools.adipmusic.my.id/#/t/wishlist</loc></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/word-ke-html</loc><lastmod>2026-11-19</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/attack-surface</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://tools.adipmusic.my.id/#/t/bucket-probe</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/bypass-shortlink</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/captcha-solver</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/elf-triage</loc><lastmod>2026-11-25</lastmod></url>
@@ -1123,6 +1124,7 @@
   <url><loc>https://tools.adipmusic.my.id/#/t/pii-scanner</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/redos-finder</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/saml-xsw</loc><lastmod>2026-11-25</lastmod></url>
+  <url><loc>https://tools.adipmusic.my.id/#/t/secret-scanner</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/similarity-hash</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/steganalysis</loc><lastmod>2026-11-25</lastmod></url>
   <url><loc>https://tools.adipmusic.my.id/#/t/subdomain-takeover</loc><lastmod>2026-11-25</lastmod></url>
