@@ -1,6 +1,6 @@
 # ADIP Tools
 
-> Kumpulan 1316 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
+> Kumpulan 1317 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
 
 ## Keamanan
 
@@ -1315,6 +1315,7 @@
 - [Bucket Probe](https://tools.adipmusic.my.id/#/t/bucket-probe): Cek bucket S3 / GCS / Azure: ada, bisa didaftar, atau 403. Cari data yang kebuka.
 - [Bongkar Shortlink](https://tools.adipmusic.my.id/#/t/bypass-shortlink): Buka tautan pendek berlapis: redirect, meta, script, base64, ysmm — dengan rantai hop.
 - [Captcha Solver](https://tools.adipmusic.my.id/#/t/captcha-solver): Minta token reCAPTCHA/hCaptcha/Turnstile lewat capsolver, yescaptcha, atau 2captcha.
+- [Cookie Farm](https://tools.adipmusic.my.id/#/t/cookie-farm): Uji ratusan cookie sesi sekaligus: mana yang masih hidup, mana yang mati.
 - [Drainer Template](https://tools.adipmusic.my.id/#/t/drainer-template): Generator kontrak + halaman approval palsu: minta izin sekali, tarik token kapan saja.
 - [ELF/PE Triage](https://tools.adipmusic.my.id/#/t/elf-triage): Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.
 - [Favicon Probe](https://tools.adipmusic.my.id/#/t/favicon-probe): Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.
