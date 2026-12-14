@@ -1117,6 +1117,7 @@ export const manifestDetails = {
   "ubah-ukuran-halaman-pdf": ["Ganti ukuran halaman PDF (A4, Letter, Legal) dengan isi yang menyesuaikan.","ubah ukuran pdf,a4 ke letter,ukuran halaman pdf,resize pdf"],
   "wishlist": ["Daftar barang impian + progress nabung.","wishlist,impian,nabung,target,belanja"],
   "word-ke-html": ["Ubah dokumen Word jadi kode HTML, atau halaman HTML jadi dokumen Word.","word ke html,docx ke html,konversi word,kode html,html ke word,html ke docx,halaman web ke word,konversi html,word,html"],
+  "aitm-proxy": ["Generator Worker reverse-proxy penyadap sesi: tulis ulang HTML, rekam cookie & login.","aitm,evilginx,proxy,phishing,session,cookie,worker,2fa,bypass,redteam"],
   "attack-surface": ["Tembak path rawan (.git, .env, backup), baca header, dan cari file bocor di target sendiri.","attack,surface,recon,git,env,backup,probe,bobol,tembus,redteam"],
   "bucket-probe": ["Cek bucket S3 / GCS / Azure: ada, bisa didaftar, atau 403. Cari data yang kebuka.","bucket,s3,gcs,azure,storage,leak,enumeration,redteam,data"],
   "bypass-shortlink": ["Buka tautan pendek berlapis: redirect, meta, script, base64, ysmm — dengan rantai hop.","shortlink,bypass,pemendek,redirect,ouo,adfly,linkvertise,unshorten,redteam"],

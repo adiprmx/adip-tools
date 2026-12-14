@@ -1,6 +1,6 @@
 # Daftar Tools Adip Tools
 
-> 1313 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
+> 1314 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
 
 ## Ringkasan kategori
 
@@ -24,13 +24,13 @@
 | Teks | 37 |
 | Sains | 24 |
 | OSINT | 23 |
-| Red Team | 19 |
+| Red Team | 20 |
 | Kreator | 18 |
 | Otomotif | 16 |
 | Rumah | 15 |
 | Masak | 9 |
 | Travel | 9 |
-| **Total** | **1313** |
+| **Total** | **1314** |
 
 ## Data Langsung (140)
 
@@ -1313,27 +1313,28 @@
 22. **WhatsApp & Nomor** — Rapikan nomor untuk WhatsApp: format resmi, link chat, operator, dan pola nomor.
 23. **Wilayah NIK** — Terjemahkan kode wilayah di NIK jadi nama kabupaten/kota dan kecamatan dari data publik.
 
-## Red Team (19)
+## Red Team (20)
 
-1. **Attack Surface** — Tembak path rawan (.git, .env, backup), baca header, dan cari file bocor di target sendiri.
-2. **Bucket Probe** — Cek bucket S3 / GCS / Azure: ada, bisa didaftar, atau 403. Cari data yang kebuka.
-3. **Bongkar Shortlink** — Buka tautan pendek berlapis: redirect, meta, script, base64, ysmm — dengan rantai hop.
-4. **Captcha Solver** — Minta token reCAPTCHA/hCaptcha/Turnstile lewat capsolver, yescaptcha, atau 2captcha.
-5. **ELF/PE Triage** — Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.
-6. **Favicon Probe** — Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.
-7. **File Carving** — Pulihkan berkas dari gambar atau disk image: cari tanda tangan JPEG, PNG, PDF, ZIP, dan lainnya.
-8. **Audit GitHub Actions** — Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.
-9. **JWT Cracker** — Tebak secret HMAC JWT pakai wordlist sendiri, langsung di HP. Kalau ketemu, token bisa dipalsukan.
-10. **Login Brute** — Coba daftar user/password ke form login sendiri, sadar rate-limit dan bisa berhenti saat tembus.
-11. **PCAP Analyzer** — Baca tangkapan jaringan di HP: DNS, SNI TLS, host HTTP, dan pasangan IP.
-12. **PII Scanner** — Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.
-13. **ReDoS Finder** — Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
-14. **SAML XSW Kit** — Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
-15. **Secret Scanner** — Cari API key, token, dan private key di teks, bundle JS, atau log — lalu tandai mana yang hidup.
-16. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
-17. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
-18. **Subdomain Takeover** — Cari subdomain yang CNAME-nya menggantung ke layanan mati — bisa diklaim orang lain.
-19. **Web Cloner** — Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
+1. **AiTM Proxy** — Generator Worker reverse-proxy penyadap sesi: tulis ulang HTML, rekam cookie & login.
+2. **Attack Surface** — Tembak path rawan (.git, .env, backup), baca header, dan cari file bocor di target sendiri.
+3. **Bucket Probe** — Cek bucket S3 / GCS / Azure: ada, bisa didaftar, atau 403. Cari data yang kebuka.
+4. **Bongkar Shortlink** — Buka tautan pendek berlapis: redirect, meta, script, base64, ysmm — dengan rantai hop.
+5. **Captcha Solver** — Minta token reCAPTCHA/hCaptcha/Turnstile lewat capsolver, yescaptcha, atau 2captcha.
+6. **ELF/PE Triage** — Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.
+7. **Favicon Probe** — Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.
+8. **File Carving** — Pulihkan berkas dari gambar atau disk image: cari tanda tangan JPEG, PNG, PDF, ZIP, dan lainnya.
+9. **Audit GitHub Actions** — Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.
+10. **JWT Cracker** — Tebak secret HMAC JWT pakai wordlist sendiri, langsung di HP. Kalau ketemu, token bisa dipalsukan.
+11. **Login Brute** — Coba daftar user/password ke form login sendiri, sadar rate-limit dan bisa berhenti saat tembus.
+12. **PCAP Analyzer** — Baca tangkapan jaringan di HP: DNS, SNI TLS, host HTTP, dan pasangan IP.
+13. **PII Scanner** — Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.
+14. **ReDoS Finder** — Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
+15. **SAML XSW Kit** — Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
+16. **Secret Scanner** — Cari API key, token, dan private key di teks, bundle JS, atau log — lalu tandai mana yang hidup.
+17. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
+18. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
+19. **Subdomain Takeover** — Cari subdomain yang CNAME-nya menggantung ke layanan mati — bisa diklaim orang lain.
+20. **Web Cloner** — Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
 
 ## Kreator (18)
 

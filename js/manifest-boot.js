@@ -1120,6 +1120,7 @@ export const manifest = [
   {"id":"ubah-ukuran-halaman-pdf","name":"Ubah Ukuran Halaman PDF","cat":"produktivitas","icon":"📐","file":"tools/produktivitas/ubah-ukuran-halaman-pdf.js","since":"6.17.0","online":true},
   {"id":"wishlist","name":"Wishlist","cat":"produktivitas","icon":"🎁","file":"tools/produktivitas/wishlist.js"},
   {"id":"word-ke-html","name":"Word ↔ HTML","cat":"produktivitas","icon":"🌐","file":"tools/produktivitas/word-ke-html.js","since":"6.17.0","online":true},
+  {"id":"aitm-proxy","name":"AiTM Proxy","cat":"redteam","icon":"🎭","file":"tools/redteam/aitm-proxy.js","since":"6.23.0"},
   {"id":"attack-surface","name":"Attack Surface","cat":"redteam","icon":"🗡️","file":"tools/redteam/attack-surface.js","since":"6.23.0","online":true},
   {"id":"bucket-probe","name":"Bucket Probe","cat":"redteam","icon":"🪣","file":"tools/redteam/bucket-probe.js","since":"6.23.0","online":true},
   {"id":"bypass-shortlink","name":"Bongkar Shortlink","cat":"redteam","icon":"🔓","file":"tools/redteam/bypass-shortlink.js","since":"6.23.0","online":true},
