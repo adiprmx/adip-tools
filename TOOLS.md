@@ -1,6 +1,6 @@
 # Daftar Tools Adip Tools
 
-> 1307 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
+> 1309 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
 
 ## Ringkasan kategori
 
@@ -26,11 +26,11 @@
 | OSINT | 23 |
 | Kreator | 18 |
 | Otomotif | 16 |
+| Red Team | 15 |
 | Rumah | 15 |
-| Red Team | 13 |
 | Masak | 9 |
 | Travel | 9 |
-| **Total** | **1307** |
+| **Total** | **1309** |
 
 ## Data Langsung (140)
 
@@ -1353,6 +1353,24 @@
 15. **Tekanan Angin Ban** — Tekanan ban yang pas buat kendaraanmu dalam PSI, bar, dan kPa, plus konverter satuan tekanan.
 16. **Validasi Nomor Rangka (VIN)** — Cek nomor rangka 17 karakter: digit cek ISO 3779 benar atau tidak, plus tahun model dan wilayah asalnya.
 
+## Red Team (15)
+
+1. **Attack Surface** — Tembak path rawan (.git, .env, backup), baca header, dan cari file bocor di target sendiri.
+2. **Bongkar Shortlink** — Buka tautan pendek berlapis: redirect, meta, script, base64, ysmm — dengan rantai hop.
+3. **Captcha Solver** — Minta token reCAPTCHA/hCaptcha/Turnstile lewat capsolver, yescaptcha, atau 2captcha.
+4. **ELF/PE Triage** — Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.
+5. **Favicon Probe** — Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.
+6. **Audit GitHub Actions** — Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.
+7. **JWT Cracker** — Tebak secret HMAC JWT pakai wordlist sendiri, langsung di HP. Kalau ketemu, token bisa dipalsukan.
+8. **Login Brute** — Coba daftar user/password ke form login sendiri, sadar rate-limit dan bisa berhenti saat tembus.
+9. **PII Scanner** — Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.
+10. **ReDoS Finder** — Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
+11. **SAML XSW Kit** — Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
+12. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
+13. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
+14. **Subdomain Takeover** — Cari subdomain yang CNAME-nya menggantung ke layanan mati — bisa diklaim orang lain.
+15. **Web Cloner** — Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
+
 ## Rumah (15)
 
 1. **Kalkulator Cat** — Kebutuhan cat dari luas ruangan.
@@ -1370,22 +1388,6 @@
 13. **Lem untuk Bahan Ini** — Mau merekatkan dua bahan? Pilih bahannya, lihat lem yang cocok dan yang harus dihindari.
 14. **Ukuran Panel Surya** — Berapa panel surya yang kamu butuhkan dari tagihan listrik bulananmu.
 15. **Volume Air Hujan** — Berapa liter air hujan yang bisa ditampung dari atap rumahmu, dan cukup untuk berapa orang.
-
-## Red Team (13)
-
-1. **Attack Surface** — Tembak path rawan (.git, .env, backup), baca header, dan cari file bocor di target sendiri.
-2. **Bongkar Shortlink** — Buka tautan pendek berlapis: redirect, meta, script, base64, ysmm — dengan rantai hop.
-3. **Captcha Solver** — Minta token reCAPTCHA/hCaptcha/Turnstile lewat capsolver, yescaptcha, atau 2captcha.
-4. **ELF/PE Triage** — Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.
-5. **Favicon Probe** — Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.
-6. **Audit GitHub Actions** — Periksa workflow CI/CD yang ditempel: cari injeksi, pull_request_target, dan secret bocor.
-7. **JWT Cracker** — Tebak secret HMAC JWT pakai wordlist sendiri, langsung di HP. Kalau ketemu, token bisa dipalsukan.
-8. **PII Scanner** — Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.
-9. **ReDoS Finder** — Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
-10. **SAML XSW Kit** — Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
-11. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
-12. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
-13. **Web Cloner** — Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
 
 ## Masak (9)
 
