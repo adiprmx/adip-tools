@@ -1131,6 +1131,7 @@ export const manifestDetails = {
   "idor-harness": ["Ganti-ganti ID di URL pakai sesi sendiri: cari endpoint yang bocorkan data akun lain.","idor,bola,object,id,enumeration,akun,bocor,redteam"],
   "jwt-cracker": ["Tebak secret HMAC JWT pakai wordlist sendiri, langsung di HP. Kalau ketemu, token bisa dipalsukan.","jwt,crack,brute,hmac,secret,hs256,token,steal,bobol,redteam"],
   "login-brute": ["Coba daftar user/password ke form login sendiri, sadar rate-limit dan bisa berhenti saat tembus.","brute,login,password,rate limit,credential,attack,bobol,redteam"],
+  "otp-brute": ["Coba kode OTP 4-8 digit ke endpoint verifikasi sendiri, sadar rate-limit, bisa dilanjutkan.","otp,brute,kode,verifikasi,2fa,bruteforce,redteam,akun"],
   "pcap-analyzer": ["Baca tangkapan jaringan di HP: DNS, SNI TLS, host HTTP, dan pasangan IP.","pcap,wireshark,jaringan,dns,sni,tls,http,trafik,forensik,redteam"],
   "pii-scanner": ["Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.","pii,nik,email,nomor hp,kartu kredit,redaksi,dataset,audit,privasi"],
   "redos-finder": ["Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.","redos,regex,backtracking,dos,audit,keamanan,pola"],

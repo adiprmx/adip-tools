@@ -1,6 +1,6 @@
 # Daftar Tools Adip Tools
 
-> 1318 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
+> 1319 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
 
 ## Ringkasan kategori
 
@@ -22,7 +22,7 @@
 | Kesehatan | 44 |
 | Keamanan | 43 |
 | Teks | 37 |
-| Red Team | 24 |
+| Red Team | 25 |
 | Sains | 24 |
 | OSINT | 23 |
 | Kreator | 18 |
@@ -30,7 +30,7 @@
 | Rumah | 15 |
 | Masak | 9 |
 | Travel | 9 |
-| **Total** | **1318** |
+| **Total** | **1319** |
 
 ## Data Langsung (140)
 
@@ -1260,7 +1260,7 @@
 36. **Penghitung Kata** — Kata, karakter, estimasi baca, skor baca & batas tiap platform.
 37. **Zalgo Text** — Ubah teks jadi tulisan rusak ala zalgo, dengan intensitas yang bisa diatur.
 
-## Red Team (24)
+## Red Team (25)
 
 1. **AiTM Proxy** — Generator Worker reverse-proxy penyadap sesi: tulis ulang HTML, rekam cookie & login.
 2. **Attack Surface** — Tembak path rawan (.git, .env, backup), baca header, dan cari file bocor di target sendiri.
@@ -1276,16 +1276,17 @@
 12. **IDOR Harness** — Ganti-ganti ID di URL pakai sesi sendiri: cari endpoint yang bocorkan data akun lain.
 13. **JWT Cracker** — Tebak secret HMAC JWT pakai wordlist sendiri, langsung di HP. Kalau ketemu, token bisa dipalsukan.
 14. **Login Brute** — Coba daftar user/password ke form login sendiri, sadar rate-limit dan bisa berhenti saat tembus.
-15. **PCAP Analyzer** — Baca tangkapan jaringan di HP: DNS, SNI TLS, host HTTP, dan pasangan IP.
-16. **PII Scanner** — Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.
-17. **ReDoS Finder** — Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
-18. **SAML XSW Kit** — Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
-19. **Secret Scanner** — Cari API key, token, dan private key di teks, bundle JS, atau log — lalu tandai mana yang hidup.
-20. **Session Replay** — Tempel cookie sesi, uji ke halaman terkunci: sesi masih hidup atau sudah mati.
-21. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
-22. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
-23. **Subdomain Takeover** — Cari subdomain yang CNAME-nya menggantung ke layanan mati — bisa diklaim orang lain.
-24. **Web Cloner** — Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
+15. **OTP Brute** — Coba kode OTP 4-8 digit ke endpoint verifikasi sendiri, sadar rate-limit, bisa dilanjutkan.
+16. **PCAP Analyzer** — Baca tangkapan jaringan di HP: DNS, SNI TLS, host HTTP, dan pasangan IP.
+17. **PII Scanner** — Temukan NIK, email, nomor HP, nomor kartu, dan NPWP di data sendiri lalu sensor.
+18. **ReDoS Finder** — Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
+19. **SAML XSW Kit** — Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
+20. **Secret Scanner** — Cari API key, token, dan private key di teks, bundle JS, atau log — lalu tandai mana yang hidup.
+21. **Session Replay** — Tempel cookie sesi, uji ke halaman terkunci: sesi masih hidup atau sudah mati.
+22. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
+23. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
+24. **Subdomain Takeover** — Cari subdomain yang CNAME-nya menggantung ke layanan mati — bisa diklaim orang lain.
+25. **Web Cloner** — Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
 
 ## Sains (24)
 

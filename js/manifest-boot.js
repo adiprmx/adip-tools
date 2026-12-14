@@ -1134,6 +1134,7 @@ export const manifest = [
   {"id":"idor-harness","name":"IDOR Harness","cat":"redteam","icon":"🆔","file":"tools/redteam/idor-harness.js","since":"6.23.0","online":true},
   {"id":"jwt-cracker","name":"JWT Cracker","cat":"redteam","icon":"🔨","file":"tools/redteam/jwt-cracker.js","since":"6.23.0"},
   {"id":"login-brute","name":"Login Brute","cat":"redteam","icon":"🔑","file":"tools/redteam/login-brute.js","since":"6.23.0","online":true},
+  {"id":"otp-brute","name":"OTP Brute","cat":"redteam","icon":"🔢","file":"tools/redteam/otp-brute.js","since":"6.23.0","online":true},
   {"id":"pcap-analyzer","name":"PCAP Analyzer","cat":"redteam","icon":"📡","file":"tools/redteam/pcap-analyzer.js","since":"6.23.0"},
   {"id":"pii-scanner","name":"PII Scanner","cat":"redteam","icon":"🕵","file":"tools/redteam/pii-scanner.js","since":"6.23.0"},
   {"id":"redos-finder","name":"ReDoS Finder","cat":"redteam","icon":"⏳","file":"tools/redteam/redos-finder.js","since":"6.23.0"},
