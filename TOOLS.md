@@ -1,6 +1,6 @@
 # Daftar Tools Adip Tools
 
-> 1314 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
+> 1315 tool · v6.23.0 · dibuat otomatis dari js/manifest.js — jangan edit manual.
 
 ## Ringkasan kategori
 
@@ -24,13 +24,13 @@
 | Teks | 37 |
 | Sains | 24 |
 | OSINT | 23 |
-| Red Team | 20 |
+| Red Team | 21 |
 | Kreator | 18 |
 | Otomotif | 16 |
 | Rumah | 15 |
 | Masak | 9 |
 | Travel | 9 |
-| **Total** | **1314** |
+| **Total** | **1315** |
 
 ## Data Langsung (140)
 
@@ -1313,7 +1313,7 @@
 22. **WhatsApp & Nomor** — Rapikan nomor untuk WhatsApp: format resmi, link chat, operator, dan pola nomor.
 23. **Wilayah NIK** — Terjemahkan kode wilayah di NIK jadi nama kabupaten/kota dan kecamatan dari data publik.
 
-## Red Team (20)
+## Red Team (21)
 
 1. **AiTM Proxy** — Generator Worker reverse-proxy penyadap sesi: tulis ulang HTML, rekam cookie & login.
 2. **Attack Surface** — Tembak path rawan (.git, .env, backup), baca header, dan cari file bocor di target sendiri.
@@ -1331,10 +1331,11 @@
 14. **ReDoS Finder** — Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
 15. **SAML XSW Kit** — Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
 16. **Secret Scanner** — Cari API key, token, dan private key di teks, bundle JS, atau log — lalu tandai mana yang hidup.
-17. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
-18. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
-19. **Subdomain Takeover** — Cari subdomain yang CNAME-nya menggantung ke layanan mati — bisa diklaim orang lain.
-20. **Web Cloner** — Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
+17. **Session Replay** — Tempel cookie sesi, uji ke halaman terkunci: sesi masih hidup atau sudah mati.
+18. **Kemiripan Dokumen** — Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
+19. **Steganalysis** — Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
+20. **Subdomain Takeover** — Cari subdomain yang CNAME-nya menggantung ke layanan mati — bisa diklaim orang lain.
+21. **Web Cloner** — Kloning situs lewat relay + baca stack, framework, CDN, dan pembayaran yang dipakai.
 
 ## Kreator (18)
 

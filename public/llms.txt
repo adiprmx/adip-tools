@@ -1,6 +1,6 @@
 # ADIP Tools
 
-> Kumpulan 1314 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
+> Kumpulan 1315 tool gratis berbahasa Indonesia yang berjalan di browser, tanpa daftar. Bisa dipasang sebagai aplikasi (opsional) — sebagian tool jalan offline setelah pernah dibuka. Versi 6.23.0.
 
 ## Keamanan
 
@@ -1326,6 +1326,7 @@
 - [ReDoS Finder](https://tools.adipmusic.my.id/#/t/redos-finder): Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.
 - [SAML XSW Kit](https://tools.adipmusic.my.id/#/t/saml-xsw): Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.
 - [Secret Scanner](https://tools.adipmusic.my.id/#/t/secret-scanner): Cari API key, token, dan private key di teks, bundle JS, atau log — lalu tandai mana yang hidup.
+- [Session Replay](https://tools.adipmusic.my.id/#/t/session-replay): Tempel cookie sesi, uji ke halaman terkunci: sesi masih hidup atau sudah mati.
 - [Kemiripan Dokumen](https://tools.adipmusic.my.id/#/t/similarity-hash): Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.
 - [Steganalysis](https://tools.adipmusic.my.id/#/t/steganalysis): Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.
 - [Subdomain Takeover](https://tools.adipmusic.my.id/#/t/subdomain-takeover): Cari subdomain yang CNAME-nya menggantung ke layanan mati — bisa diklaim orang lain.

@@ -1133,6 +1133,7 @@ export const manifestDetails = {
   "redos-finder": ["Uji regex sendiri terhadap input jahat: temukan backtracking eksponensial sebelum dipakai produksi.","redos,regex,backtracking,dos,audit,keamanan,pola"],
   "saml-xsw": ["Generator kerangka XML Signature Wrapping + analisis misconfig SAML/OIDC.","saml,xsw,xml signature wrapping,sso,oauth,oidc,auth bypass,redteam"],
   "secret-scanner": ["Cari API key, token, dan private key di teks, bundle JS, atau log — lalu tandai mana yang hidup.","secret,api key,token,leak,scan,bundle,log,aws,stripe,github,redteam"],
+  "session-replay": ["Tempel cookie sesi, uji ke halaman terkunci: sesi masih hidup atau sudah mati.","cookie,session,replay,hijack,ato,login,redteam,steal"],
   "similarity-hash": ["Sidik mirip (shingle + SimHash) untuk mengelompokkan dokumen yang diubah sedikit.","kemiripan,simhash,shingle,jaccard,plagiarisme,klaster,dokumen,forensik"],
   "steganalysis": ["Deteksi pesan tersembunyi di bit piksel: chi-square, RS analysis, dan rasio LSB.","steganalysis,lsb,chi-square,rs analysis,forensik,gambar,deteksi"],
   "subdomain-takeover": ["Cari subdomain yang CNAME-nya menggantung ke layanan mati — bisa diklaim orang lain.","subdomain,takeover,cname,dangling,github pages,heroku,s3,netlify,redteam"],

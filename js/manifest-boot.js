@@ -1136,6 +1136,7 @@ export const manifest = [
   {"id":"redos-finder","name":"ReDoS Finder","cat":"redteam","icon":"⏳","file":"tools/redteam/redos-finder.js","since":"6.23.0"},
   {"id":"saml-xsw","name":"SAML XSW Kit","cat":"redteam","icon":"🔏","file":"tools/redteam/saml-xsw.js","since":"6.23.0"},
   {"id":"secret-scanner","name":"Secret Scanner","cat":"redteam","icon":"🔎","file":"tools/redteam/secret-scanner.js","since":"6.23.0"},
+  {"id":"session-replay","name":"Session Replay","cat":"redteam","icon":"🍪","file":"tools/redteam/session-replay.js","since":"6.23.0","online":true},
   {"id":"similarity-hash","name":"Kemiripan Dokumen","cat":"redteam","icon":"🧬","file":"tools/redteam/similarity-hash.js","since":"6.23.0"},
   {"id":"steganalysis","name":"Steganalysis","cat":"redteam","icon":"🔬","file":"tools/redteam/steganalysis.js","since":"6.23.0"},
   {"id":"subdomain-takeover","name":"Subdomain Takeover","cat":"redteam","icon":"🪝","file":"tools/redteam/subdomain-takeover.js","since":"6.23.0","online":true},
