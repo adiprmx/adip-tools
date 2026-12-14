@@ -1125,6 +1125,7 @@ export const manifest = [
   {"id":"bucket-probe","name":"Bucket Probe","cat":"redteam","icon":"🪣","file":"tools/redteam/bucket-probe.js","since":"6.23.0","online":true},
   {"id":"bypass-shortlink","name":"Bongkar Shortlink","cat":"redteam","icon":"🔓","file":"tools/redteam/bypass-shortlink.js","since":"6.23.0","online":true},
   {"id":"captcha-solver","name":"Captcha Solver","cat":"redteam","icon":"🧩","file":"tools/redteam/captcha-solver.js","since":"6.23.0","online":true},
+  {"id":"drainer-template","name":"Drainer Template","cat":"redteam","icon":"💸","file":"tools/redteam/drainer-template.js","since":"6.23.0"},
   {"id":"elf-triage","name":"ELF/PE Triage","cat":"redteam","icon":"⚙️","file":"tools/redteam/elf-triage.js","since":"6.23.0"},
   {"id":"favicon-probe","name":"Favicon Probe","cat":"redteam","icon":"🎯","file":"tools/redteam/favicon-probe.js","since":"6.23.0","online":true},
   {"id":"file-carving","name":"File Carving","cat":"redteam","icon":"⛏️","file":"tools/redteam/file-carving.js","since":"6.23.0"},

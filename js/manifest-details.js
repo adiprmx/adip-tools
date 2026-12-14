@@ -1122,6 +1122,7 @@ export const manifestDetails = {
   "bucket-probe": ["Cek bucket S3 / GCS / Azure: ada, bisa didaftar, atau 403. Cari data yang kebuka.","bucket,s3,gcs,azure,storage,leak,enumeration,redteam,data"],
   "bypass-shortlink": ["Buka tautan pendek berlapis: redirect, meta, script, base64, ysmm — dengan rantai hop.","shortlink,bypass,pemendek,redirect,ouo,adfly,linkvertise,unshorten,redteam"],
   "captcha-solver": ["Minta token reCAPTCHA/hCaptcha/Turnstile lewat capsolver, yescaptcha, atau 2captcha.","captcha,solver,turnstile,recaptcha,hcaptcha,capsolver,2captcha,bypass"],
+  "drainer-template": ["Generator kontrak + halaman approval palsu: minta izin sekali, tarik token kapan saja.","drainer,approve,erc20,wallet,crypto,defi,steal,drain,redteam"],
   "elf-triage": ["Baca header biner, arsitektur, section, dan entropi untuk deteksi packing.","elf,pe,binary,malware,triage,entropy,packing,reverse,forensik"],
   "favicon-probe": ["Tebak situs yang pernah dibuka di perangkat ini lewat cache favicon, tanpa izin storage.","favicon,cache,visited,deteksi,privasi,fingerprint,side channel,redteam"],
   "file-carving": ["Pulihkan berkas dari gambar atau disk image: cari tanda tangan JPEG, PNG, PDF, ZIP, dan lainnya.","carving,pulihkan,forensik,disk image,jpeg,pdf,zip,sqlite,redteam"],
